@@ -177,7 +177,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 
 /* projects grid */
 .sec-sub{display:block;margin-top:clamp(12px,1.4vw,20px);font-size:clamp(22px,2.6vw,38px);font-weight:500;font-stretch:118%;letter-spacing:-.01em;line-height:1.1;color:var(--stone)}
-.proj-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
 .proj{appearance:none;border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:opacity .35s var(--ease)}
 .proj-img{position:relative;display:block;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#0d0d0c}
 .proj-img img{width:100%;height:100%;object-fit:cover;}
@@ -491,6 +491,11 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .thumb[aria-current="true"]{opacity:1;outline-color:var(--ivory)}
 .single .arrow,.single .m-count{visibility:hidden}
 .slide-ig{display:grid;place-items:center;background:#000}
+.slide-vid{display:grid;place-items:center;background:#000}
+.slide-vid .vid-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)}
+.slide-vid video{position:relative;z-index:1;height:100%;max-width:100%;object-fit:contain;display:block}
+.slide-vid:hover img,.slide-pic:hover img{filter:none}
+.slide-vid:hover .vid-bg{filter:blur(28px) brightness(.45)}
 .slide-ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .ig-poster{position:absolute;inset:0}
 .ig-poster .pp-word{font-size:clamp(48px,9vw,120px)}
@@ -512,6 +517,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .services{grid-template-columns:1fr;gap:28px}
   .tt-grid{grid-template-columns:1fr;max-width:540px}
   .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .proj:last-child:nth-child(odd){grid-column:1/-1}
   .proj-meta{font-size:13px}
   .proj-dark{padding-top:22px;gap:8px}
   .proj-dark svg{width:22px;height:22px}
@@ -597,7 +603,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <div>
         <h2>projects</h2>
       </div>
-      <p>Концерти, тур, телеефір, DJ-сети, реклама й кліпи. Натисніть на проєкт, щоб подивитися.</p>
+      <p>Концерти, тур, телеефір, DJ-сети, реклама, кліпи й подкасти. Натисніть на проєкт, щоб подивитися.</p>
     </div>
     <div class="proj-grid">
       <button class="proj" type="button" data-open="tour">
@@ -634,6 +640,16 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
         <span class="proj-img"><img src="media/proj-andy.jpg" alt="" loading="lazy"><span class="ph-shade"></span><span class="ph-name"><b>Andy Maxwell</b><small>без тебе не піду</small></span><span class="proj-tag">кліп</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
         <span class="proj-name">Andy Maxwell</span>
         <span class="proj-meta">Кліп, гафер</span>
+      </button>
+      <button class="proj" type="button" data-open="podcast">
+        <span class="proj-img"><img src="media/proj-podcast.jpg" alt="" loading="lazy"><span class="proj-tag">подкаст</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-name">Подкаст</span>
+        <span class="proj-meta">Для університету, оператор</span>
+      </button>
+      <button class="proj" type="button" data-open="foxtrot">
+        <span class="proj-img"><img src="media/proj-foxtrot.jpg" alt="" loading="lazy"><span class="proj-tag">огляд</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-name">Фокстрот</span>
+        <span class="proj-meta">Огляди техніки, асистент оператора</span>
       </button>
     </div>
   </section>
@@ -740,6 +756,12 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     kyivstar: { items: [{ yt:'IsP114x8_EU', img:'media/kyivstar-poster.jpg', lowBtn:true, city:'Київстар ТБ', venue:'Острозький замок, День Державного Прапора', date:'23.08.26', desc:'Оператор прямої трансляції. Знімали на Blackmagic URSA. Це фрагмент ефіру.' }] },
     svet:  { items: [{ ig:'DaQF0KYoOxh', url:'https://www.instagram.com/reel/DaQF0KYoOxh/', img:'media/svet-poster.jpg', poster:'p-svet', word:'S.V.E.T.', sub:'festival', city:'S.V.E.T. Festival', venue:'Арт-завод «Платформа», Київ', date:'', desc:'Оператор на DJ-сеті з прямою трансляцією: знімали на грін-скрині, і картинка одразу оброблялася моушн-дизайном на екранах. На сеті грали @kostyn_beatinside, @cherryua.me та інші.' }] },
     zyn:   { items: [{ ig:'DY2OAFwttjy', url:'https://www.instagram.com/reel/DY2OAFwttjy/', img:'media/zyn-poster.jpg', poster:'p-zyn', word:'ZYN', sub:'shot on vhs', city:'ZYN', venue:'Покоління фест, Дніпро', date:'', desc:'Відео у VHS-стилі на концерті MAX BARSKIH. Оператор.' }] },
+    podcast: { items: [{ yt:'bD7k-7W5v5I', img:'media/podcast-poster.jpg', city:'Подкаст', venue:'Геологічний музей КНУ ім. Шевченка, Київ', date:'', desc:'Оператор на зйомці подкасту для університету. Знімали просто в залі музею, серед експонатів.' }] },
+    foxtrot: { items: [
+      { yt:'5He9ehwKcVc', img:'media/foxtrot-thumb.jpg', city:'Фокстрот', venue:'«Огляд на що хоч», асистент оператора', date:'', desc:'Допомагав головному оператору на зйомках оглядів техніки: трохи знімав сам і переставляв світло.' },
+      { pic:true, img:'media/foxtrot-poster.jpg', city:'Фокстрот', venue:'на знімальному майданчику', date:'', desc:'Студія, де знімали огляди.' },
+      { vid:'media/foxtrot-bts.mp4', img:'media/foxtrot-bts.jpg', city:'Фокстрот', venue:'бекстейдж', date:'', desc:'Я на стабілізаторі на знімальному майданчику.' }
+    ] },
     pepsi: { items: [{ note:true, kicker:'у монтажі', title:'pepsi', text:'Ролик ще монтується. Реліз відкладено: 29 серпня російський удар пошкодив виробництво PepsiCo на Миколаївщині. Покажемо, щойно відео вийде.', city:'Pepsi', venue:'commercial, оператор', date:'', desc:'' }] }
   };
 
@@ -989,6 +1011,12 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
         <span class="note-k"><span class="rec"></span>${it.kicker}</span>
         <p class="note-t">${it.title}</p><p class="note-p">${it.text}</p></div></div>`;
     }
+    if (it.pic){
+      return `<div class="slide slide-pic" data-i="${i}"><img src="${it.img}" alt="" draggable="false"></div>`;
+    }
+    if (it.vid){
+      return `<div class="slide slide-vid" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" muted loop playsinline preload="metadata"></video></div>`;
+    }
     if (it.ig){
       if (it.img) return `<div class="slide slide-ig" data-i="${i}"><img src="${it.img}" alt="" draggable="false"><a class="go" href="${it.url}" target="_blank" rel="noopener"><span><span class="play"></span>дивитися в Instagram</span></a></div>`;
       return `<div class="slide slide-ig" data-i="${i}"><div class="ig-poster poster ${it.poster}"><span class="pp-fx"></span><span class="pp-fx"></span><span class="pp-word">${it.word}</span><span class="pp-sub">${it.sub}</span></div><a class="go" href="${it.url}" target="_blank" rel="noopener"><span><span class="play"></span>дивитися в Instagram</span></a></div>`;
@@ -1009,6 +1037,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     track.classList.toggle('drag', !!instant);
     track.style.transform = `translateX(${-idx * 100}%)`;
     const it = items[idx];
+    track.querySelectorAll('.slide-vid video').forEach(v => { if (v.closest('.slide').dataset.i == idx) { v.play().catch(() => {}); } else { v.pause(); } });
     modal.classList.toggle('is-note', !!it.note);
     elCur.textContent = pad(idx + 1); elTotal.textContent = pad(items.length);
     elTitle.textContent = it.city;
