@@ -502,25 +502,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .ig-poster .pp-sub{font-size:clamp(11px,1.2vw,15px)}
 .slide-ig .go,.has-title .go{place-items:end center;padding-bottom:8%;background:none}
 
-/* ---------- camcorder viewfinder over the hero ---------- */
-.osd{
-  position:absolute;z-index:3;pointer-events:none;
-  top:calc(var(--bar-h) + 8px);left:var(--gutter);right:var(--gutter);bottom:calc(var(--gutter) + 66px);
-  font:600 clamp(11px,1vw,14px)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--ivory);
-  text-shadow:0 0 8px color-mix(in srgb,var(--ivory) 55%,transparent),0 1px 3px rgba(0,0,0,.85);
-  opacity:0;transition:opacity 1.2s 1.1s var(--ease);
-}
-.hero.media-on .osd{opacity:.92}
-.osd .corner{width:22px;border-color:var(--ivory);opacity:.75}
-.osd-tl,.osd-tr,.osd-bl,.osd-br{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.osd-tl{top:16px;left:20px}.osd-tr{top:16px;right:20px}.osd-bl{bottom:16px;left:20px}.osd-br{bottom:16px;right:20px}
-.osd .rec{width:9px;height:9px;background:#E5322D;box-shadow:0 0 10px #E5322D}
-.osd small{font-size:.78em;opacity:.8}
-.batt{position:relative;display:flex;gap:1.5px;width:27px;height:13px;padding:1.5px;border:1.5px solid currentColor;border-radius:2px;box-shadow:0 0 6px color-mix(in srgb,var(--ivory) 40%,transparent)}
-.batt::after{content:"";position:absolute;right:-4.5px;top:3px;width:2.5px;height:4px;background:currentColor}
-.batt i{flex:1;background:currentColor}
-.batt i:last-child{animation:blink 1.4s steps(1,end) infinite}
-
 /* ---------- name ticker ---------- */
 .ticker{
   position:relative;overflow:hidden;background:var(--black);color:var(--ivory);
@@ -536,13 +517,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .ticker-track span::after{content:"";flex:none;width:.24em;height:.24em;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.7)}
 .ticker-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ivory)}
 @keyframes tick{to{transform:translateX(-50%)}}
-
-/* small VHS-style channel label above section titles */
-.sec-k{
-  display:flex;align-items:center;gap:10px;margin:0 0 clamp(14px,1.6vw,22px);
-  font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.62;
-}
-.sec-k::before{content:"";width:7px;height:7px;border-radius:50%;background:#E5322D}
 
 /* honda tile: two logos on white */
 .proj-honda .proj-img{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fleece) 70%,transparent)}
@@ -620,9 +594,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .t2{grid-column:span 6}.t2 .proj-img{aspect-ratio:4/3}
   .t3{grid-column:span 6}.t3 .proj-img{aspect-ratio:16/9}
   .hl-cap{font-size:8px;letter-spacing:.18em}
-  .osd-bl,.osd-br{bottom:10px}
-  .osd-tl,.osd-tr{top:10px}
-  .osd .corner{width:16px}
   .proj-meta{font-size:13px}
   .proj-dark{padding-top:22px;gap:8px}
   .proj-dark svg{width:22px;height:22px}
@@ -681,13 +652,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     </div>
     <div class="hero-shade"></div>
     <canvas class="grain" data-grain aria-hidden="true"></canvas>
-    <div class="osd" aria-hidden="true">
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <span class="osd-tl"><span class="rec"></span>REC</span>
-      <span class="osd-tr"><small>SP</small><span class="batt"><i></i><i></i><i></i></span></span>
-      <span class="osd-bl" data-osd-date>DEC. 08 2026</span>
-      <span class="osd-br" data-osd-tc>0:00:00</span>
-    </div>
     <h1 class="hero-title"><span class="mark" aria-hidden="true"></span><span class="sr-only">headache production</span></h1>
     <div class="hero-foot">
       <p class="hero-role"><span>camera operator, vhs &amp; reels</span><span>Київ, Україна</span></p>
@@ -702,7 +666,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   <section class="vhs" id="vhs" data-tone="light">
     <div class="sec-head">
       <div>
-        <span class="sec-k">ch-01 · tape</span>
         <h2>shot on vhs</h2>
         <a class="vhs-handle" href="https://www.tiktok.com/@vhs.kyiv" target="_blank" rel="noopener">TikTok <b>@vhs.kyiv</b></a>
       </div>
@@ -718,7 +681,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   <section class="work" id="work" data-tone="white">
     <div class="sec-head">
       <div>
-        <span class="sec-k">ch-02 · work</span>
         <h2>projects</h2>
       </div>
       <p>Концерти, тур, телеефір, DJ-сети, реклама, кліпи, подкасти й рілси. Натисніть на проєкт, щоб подивитися.</p>
@@ -779,10 +741,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 
   <section class="tour" id="tour" data-tone="dark">
     <div class="sec-head">
-      <div>
-        <span class="sec-k">ch-03 · on the road</span>
-        <h2>on tour</h2>
-      </div>
+      <h2>on tour</h2>
       <p><span class="tour-sub">MAX BARSKIH «Сьогодні має сенс», 2026</span>Сім відео з туру: від ВДНГ до Франкфурта. Гортайте і дивіться прямо тут. Знімав разом з агенцією <a href="https://see-enso.com" target="_blank" rel="noopener">SEE ENSO</a>.</p>
     </div>
     <div class="rail" id="rail"></div>
@@ -795,10 +754,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 
   <section class="about" id="about" data-tone="light">
     <div class="about-top">
-      <div>
-        <span class="sec-k">ch-04 · about</span>
-        <h2>camera operator. vhs at heart.</h2>
-      </div>
+      <h2>camera operator. vhs at heart.</h2>
       <div class="about-text">
         <p>Я оператор з Києва. Найбільше люблю знімати на VHS, а на великих проєктах працюю з тією технікою, яку потребує задача. У 2026-му проїхав з туром Макса Барських «Сьогодні має сенс» разом з агенцією SEE ENSO: Київ, Львів, Одеса, Франкфурт, Косино, Дніпро. Також був оператором прямої трансляції Київстар ТБ з Острозького замку, знімав DJ-сет на S.V.E.T. Festival, VHS-відео для ZYN, концерт Тіни Кароль, рекламу для Pepsi і працював гафером на кліпі Andy Maxwell. А ще сам знімаю й монтую рілси: як-от огляд Honda CBR650R у шоурумі, від зйомки до кольору й монтажу.</p>
         <p>headache production — це мій бренд, а не велика студія. Здебільшого я працюю оператором: сам або у складі команди проєкту. Зйомку, яку ми обговоримо, можу зробити від початку до кінця: ідея, світло, камера.</p>
@@ -1108,6 +1064,23 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 16) : rail.clientWidth * 0.8;
     rail.scrollBy({ left: step * Number(b.dataset.rail), behavior: reduce ? 'auto' : 'smooth' });
   }));
+  /* mouse wheel over the rail moves it sideways, one card per notch; at either end the page scrolls as usual */
+  let wheelAcc = 0, wheelLock = 0;
+  rail.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;            // horizontal trackpad swipe: native
+    const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+    const max = rail.scrollWidth - rail.clientWidth;
+    if ((dy > 0 && rail.scrollLeft >= max - 4) || (dy < 0 && rail.scrollLeft <= 4)) { wheelAcc = 0; return; }
+    e.preventDefault();
+    if (performance.now() < wheelLock) return;
+    wheelAcc += dy;
+    if (Math.abs(wheelAcc) < 30) return;
+    const card = rail.querySelector('.card');
+    const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 16) : rail.clientWidth * 0.8;
+    rail.scrollBy({ left: step * Math.sign(wheelAcc), behavior: reduce ? 'auto' : 'smooth' });
+    wheelAcc = 0; wheelLock = performance.now() + 380;
+  }, { passive: false });
+
   /* drag the rail with a mouse; touch already scrolls natively */
   let dragX = 0, dragLeft = 0, dragged = false, dragging = false;
   rail.addEventListener('pointerdown', e => {
@@ -1266,21 +1239,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   stage.addEventListener('pointerup', endSwipe);
   stage.addEventListener('pointercancel', endSwipe);
   stage.addEventListener('pointerleave', endSwipe);
-
-  /* ---------- camcorder viewfinder: live date stamp + tape counter ---------- */
-  const osdDate = hero.querySelector('[data-osd-date]'), osdTc = hero.querySelector('[data-osd-tc]');
-  if (osdDate && osdTc){
-    const MON = ['JAN.','FEB.','MAR.','APR.','MAY','JUN.','JUL.','AUG.','SEP.','OCT.','NOV.','DEC.'];
-    const t0 = performance.now();
-    const tickOsd = () => {
-      const d = new Date(), h = d.getHours();
-      osdDate.innerHTML = `${h < 12 ? 'AM' : 'PM'} ${(h % 12) || 12}:${pad(d.getMinutes())}<br>${MON[d.getMonth()]} ${pad(d.getDate())} ${d.getFullYear()}`;
-      const s = Math.floor((performance.now() - t0) / 1000);
-      osdTc.textContent = `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-    };
-    tickOsd(); setInterval(() => { if (heroVisible) tickOsd(); }, 1000);
-    osdDate.style.lineHeight = '1.35';
-  }
 
   /* ---------- reveal on scroll ---------- */
   if (!reduce && 'IntersectionObserver' in window){
