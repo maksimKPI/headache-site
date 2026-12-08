@@ -261,16 +261,15 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .proj-honda .go-core{color:var(--black);background:rgba(255,255,255,.4);border-color:rgba(0,0,0,.55)}
 .proj-honda:hover .go-core{background:var(--black);color:var(--ivory)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (hover:hover) and (pointer:fine){ .proj-go{display:none} .proj{cursor:none} }
+@media (hover:hover) and (pointer:fine){ .proj-go{display:none} }
 .cur-go{position:fixed;left:0;top:0;z-index:90;pointer-events:none;will-change:transform}
-.cur-in{width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--black);
-  box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transform:scale(0);transition:transform .5s var(--ease),background-color .3s,color .3s}
-.cur-go.on .cur-in{transform:scale(1)}
-.cur-go.down .cur-in{transform:scale(.86)}
-.cur-in .play{border-left-width:13px;border-top-width:8px;border-bottom-width:8px;margin-left:4px}
-.cur-in .go-arrow{width:20px;height:20px;display:none}
-.cur-go.arr .go-arrow{display:block}.cur-go.arr .play{display:none}
-.cur-go.dark .cur-in{background:var(--black);color:var(--ivory)}
+.cur-in{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:500;font-stretch:112%;letter-spacing:.02em;line-height:1;
+  color:var(--ivory);text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.45);
+  opacity:0;transform:translate(26px,-50%);transition:opacity .3s var(--ease),transform .5s var(--ease)}
+.cur-go.on .cur-in{opacity:1;transform:translate(16px,-50%)}
+.cur-in .t-arr,.cur-go.arr .t-play{display:none}
+.cur-go.arr .t-arr{display:inline}
+.cur-go.dark .cur-in{color:var(--black);text-shadow:0 0 10px rgba(255,255,255,.8)}
 .proj:hover .proj-img,.proj:focus-visible .proj-img{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(0,0,0,.6)}
 .proj:hover .proj-img::after,.proj:focus-visible .proj-img::after{opacity:1}
 .proj:hover .proj-go,.proj:focus-visible .proj-go{opacity:1;transform:none}
@@ -648,11 +647,11 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .t2{grid-column:span 3}.t2 .proj-img{aspect-ratio:4/3}
   .t3{grid-column:span 3}.t3 .proj-img{aspect-ratio:16/9}
   .t3::after{height:46px}
-  .t3 .proj-name{bottom:25px;font-size:clamp(13px,1vw,16px)}
-  .t3 .proj-meta{bottom:9px;font-size:11.5px}
+  .t3 .proj-name{bottom:21px;font-size:clamp(13px,1vw,16px)}
+  .t3 .proj-meta{bottom:6px;font-size:11.5px}
   .proj-img::after{opacity:0}
   .proj::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:52px;border-radius:0 0 8px 8px;pointer-events:none;background:rgba(12,12,11,.5);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);transition:transform .5s var(--ease)}
-  .t1::after{height:76px}
+  .t1::after{height:80px}
   .proj:has(.ph-name)::after,.proj:has(.ph-word)::after{height:36px}
   .proj-honda::after{background:rgba(255,255,255,.72) !important;border-top:1px solid color-mix(in srgb,var(--fleece) 60%,transparent)}
   .proj-honda .proj-name,.proj-honda .proj-meta{color:var(--black);text-shadow:none}
@@ -661,13 +660,13 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .proj-honda .hl img{max-width:86%;max-height:86%}
   .proj:hover::after,.proj:focus-visible::after{transform:translateY(-5px)}
   .proj-name,.proj-meta{position:absolute;z-index:3;left:14px;right:14px;color:var(--ivory);pointer-events:none;transition:transform .5s var(--ease)}
-  .proj-name{bottom:28px;margin:0;font-size:clamp(15px,1.15vw,19px);text-shadow:0 1px 10px rgba(0,0,0,.5)}
-  .proj-meta{bottom:10px;margin:0;font-size:12.5px;color:rgba(236,230,215,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .t1 .proj-name{bottom:40px;left:22px;font-size:clamp(26px,2.4vw,38px)}
-  .t1 .proj-meta{bottom:16px;left:22px;font-size:15px}
+  .proj-name{bottom:23px;margin:0;line-height:1;font-size:clamp(15px,1.15vw,19px);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  .proj-meta{bottom:7px;margin:0;font-size:12.5px;color:rgba(236,230,215,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t1 .proj-name{bottom:36px;left:22px;font-size:clamp(26px,2.4vw,38px)}
+  .t1 .proj-meta{bottom:11px;left:22px;font-size:15px}
   .proj:hover .proj-name,.proj:hover .proj-meta,.proj:focus-visible .proj-name,.proj:focus-visible .proj-meta{transform:translateY(-5px)}
   .proj:has(.ph-name) .proj-name,.proj:has(.ph-word) .proj-name{display:none}
-  .proj:has(.ph-name) .proj-meta,.proj:has(.ph-word) .proj-meta{bottom:11px}
+  .proj:has(.ph-name) .proj-meta,.proj:has(.ph-word) .proj-meta{bottom:8px}
   .ph-name b{font-size:clamp(18px,1.6vw,26px)}
   .pp-word{font-size:clamp(26px,2.8vw,44px)}
 }
@@ -1329,11 +1328,11 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   /* ---------- desktop: round play badge follows the cursor over project tiles ---------- */
   if (fine){
     const cg = document.createElement('div'); cg.className = 'cur-go'; cg.setAttribute('aria-hidden', 'true');
-    cg.innerHTML = '<div class="cur-in"><span class="play"></span><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></div>';
+    cg.innerHTML = '<div class="cur-in"><span class="t-play">— дивитися</span><span class="t-arr">— деталі</span></div>';
     document.body.appendChild(cg);
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, act = false;
     const loop = () => {
-      cx += (tx - cx) * 0.24; cy += (ty - cy) * 0.24;
+      cx += (tx - cx) * 0.35; cy += (ty - cy) * 0.35;
       cg.style.transform = `translate3d(${cx}px,${cy}px,0)`;
       raf = (act || Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) ? requestAnimationFrame(loop) : 0;
     };
