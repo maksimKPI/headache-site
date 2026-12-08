@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>headache production — оператор, Київ</title>
-<meta name="description" content="Оператор з Києва. Зйомка на VHS, концерти й тури: Макс Барських «Сьогодні має сенс», Тіна Кароль, Pepsi.">
+<meta name="description" content="Оператор з Києва. Зйомка на VHS, концерти й тури, рілси: Макс Барських «Сьогодні має сенс», Тіна Кароль, Pepsi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://headache.kyiv.ua/">
 <meta property="og:title" content="headache production">
-<meta property="og:description" content="Оператор з Києва. Зйомка на VHS, концерти й тури: Макс Барських «Сьогодні має сенс», Тіна Кароль, Pepsi.">
+<meta property="og:description" content="Оператор з Києва. Зйомка на VHS, концерти й тури, рілси: Макс Барських «Сьогодні має сенс», Тіна Кароль, Pepsi.">
 <meta property="og:image" content="https://headache.kyiv.ua/media/tour-01-kyiv.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -390,7 +390,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .about h2{font-size:clamp(38px,5.4vw,82px)}
 .about-text p{margin:0 0 1em;max-width:32em;font-size:clamp(17px,1.35vw,19px)}
 .about-text p:last-child{color:var(--stone);margin-bottom:0}
-.services{margin:clamp(64px,9vw,128px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,3vw,40px)}
+.services{margin:clamp(64px,9vw,128px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px clamp(20px,3vw,40px)}
 .services div{border-top:1px solid color-mix(in srgb,var(--black) 16%,transparent);padding-top:18px}
 .services dt{margin:0 0 10px;font-size:21px;font-weight:500;font-stretch:118%;letter-spacing:-.01em}
 .services dd{margin:0;color:var(--stone);font-size:15.5px;line-height:1.5;max-width:22em}
@@ -493,7 +493,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .slide-ig{display:grid;place-items:center;background:#000}
 .slide-vid{display:grid;place-items:center;background:#000}
 .slide-vid .vid-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)}
-.slide-vid video{position:relative;z-index:1;height:100%;max-width:100%;object-fit:contain;display:block}
+.slide-vid video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
 .slide-vid:hover img,.slide-pic:hover img{filter:none}
 .slide-vid:hover .vid-bg{filter:blur(28px) brightness(.45)}
 .slide-ig iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -502,28 +502,98 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .ig-poster .pp-sub{font-size:clamp(11px,1.2vw,15px)}
 .slide-ig .go,.has-title .go{place-items:end center;padding-bottom:8%;background:none}
 
+/* ---------- camcorder viewfinder over the hero ---------- */
+.osd{
+  position:absolute;z-index:3;pointer-events:none;
+  top:calc(var(--bar-h) + 8px);left:var(--gutter);right:var(--gutter);bottom:calc(var(--gutter) + 66px);
+  font:600 clamp(11px,1vw,14px)/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.1em;color:var(--ivory);
+  text-shadow:0 0 8px color-mix(in srgb,var(--ivory) 55%,transparent),0 1px 3px rgba(0,0,0,.85);
+  opacity:0;transition:opacity 1.2s 1.1s var(--ease);
+}
+.hero.media-on .osd{opacity:.92}
+.osd .corner{width:22px;border-color:var(--ivory);opacity:.75}
+.osd-tl,.osd-tr,.osd-bl,.osd-br{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.osd-tl{top:16px;left:20px}.osd-tr{top:16px;right:20px}.osd-bl{bottom:16px;left:20px}.osd-br{bottom:16px;right:20px}
+.osd .rec{width:9px;height:9px;background:#E5322D;box-shadow:0 0 10px #E5322D}
+.osd small{font-size:.78em;opacity:.8}
+.batt{position:relative;display:flex;gap:1.5px;width:27px;height:13px;padding:1.5px;border:1.5px solid currentColor;border-radius:2px;box-shadow:0 0 6px color-mix(in srgb,var(--ivory) 40%,transparent)}
+.batt::after{content:"";position:absolute;right:-4.5px;top:3px;width:2.5px;height:4px;background:currentColor}
+.batt i{flex:1;background:currentColor}
+.batt i:last-child{animation:blink 1.4s steps(1,end) infinite}
+
+/* ---------- name ticker ---------- */
+.ticker{
+  position:relative;overflow:hidden;background:var(--black);color:var(--ivory);
+  border-top:1px solid var(--graphite);padding:clamp(16px,1.8vw,26px) 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+}
+.ticker-track{display:flex;width:max-content;animation:tick 46s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{
+  display:inline-flex;align-items:center;gap:clamp(20px,2.6vw,40px);padding-right:clamp(20px,2.6vw,40px);
+  font-size:clamp(22px,2.8vw,42px);font-weight:600;font-stretch:140%;letter-spacing:.01em;line-height:1;text-transform:uppercase;white-space:nowrap;
+}
+.ticker-track span::after{content:"";flex:none;width:.24em;height:.24em;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.7)}
+.ticker-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ivory)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* small VHS-style channel label above section titles */
+.sec-k{
+  display:flex;align-items:center;gap:10px;margin:0 0 clamp(14px,1.6vw,22px);
+  font:600 12px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;opacity:.62;
+}
+.sec-k::before{content:"";width:7px;height:7px;border-radius:50%;background:#E5322D}
+
+/* honda tile: two logos on white */
+.proj-honda .proj-img{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fleece) 70%,transparent)}
+.hl{position:absolute;inset:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:0;padding:10% 7%;
+  background:radial-gradient(ellipse 70% 80% at 50% 45%,#fff 40%,#f3f1ec 100%)}
+.hl img{position:static !important;width:auto !important;height:auto !important;max-width:82%;max-height:78%;object-fit:contain;transition:transform .8s var(--ease)}
+.hl i{width:1px;height:46%;background:linear-gradient(transparent,#d9d3c4 20%,#d9d3c4 80%,transparent)}
+.hl-cap{position:absolute;left:0;right:0;bottom:9%;display:flex;justify-content:center;gap:clamp(14px,4vw,48px);
+  font:600 10px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.24em;text-transform:uppercase;color:#9a9283}
+.proj-honda:hover .hl img{transform:scale(1.06)}
+.proj-honda:hover .proj-img img{filter:none}
+.proj-honda .proj-tag{background:rgba(0,0,0,.82)}
+.proj[data-open="foxtrot"] .proj-img img{object-position:30% 50%}
+
+/* reveal on scroll (only when JS adds .rv) */
+.rv .proj,.rv .tt,.rv .card,.rv .services > div,.rv .links li{
+  opacity:0;transform:translateY(26px);
+  transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s);
+}
+.rv .in{opacity:1 !important;transform:none !important}
+
 /* ---------- responsive ---------- */
-/* projects on desktop: bento grid, everything fits one screen */
+/* projects on desktop: bento grid */
 @media (min-width:981px){
-  .work{--gw:min(1500px,max(760px,calc((100vh - 300px) * 2.37 + 42px)));padding-top:clamp(48px,5vw,80px);padding-bottom:clamp(48px,5vw,80px)}
+  .work{--gw:min(1400px,100%);padding-top:clamp(48px,5vw,80px);padding-bottom:clamp(48px,5vw,80px)}
   .work .sec-head{max-width:var(--gw);margin:0 auto clamp(20px,2.2vw,32px);align-items:end}
   .work .sec-head h2{font-size:clamp(56px,6.4vw,96px)}
-  .proj-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:var(--gw);margin:0 auto}
+  .proj-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px;max-width:var(--gw);margin:0 auto}
   .proj{position:relative}
   .proj-img{aspect-ratio:16/9;border-radius:8px}
-  .proj:first-child{grid-column:span 2;grid-row:span 2}
-  .proj:first-child .proj-img{aspect-ratio:auto;height:100%}
-  .proj:first-child .proj-img img{position:absolute;inset:0}
+  .t1{grid-column:span 6}.t1 .proj-img{aspect-ratio:16/10}
+  .t2{grid-column:span 3}.t2 .proj-img{aspect-ratio:4/3}
+  .t3{grid-column:span 3}.t3 .proj-img{aspect-ratio:16/9}
+  .t3::after{height:46px}
+  .t3 .proj-name{bottom:25px;font-size:clamp(13px,1vw,16px)}
+  .t3 .proj-meta{bottom:9px;font-size:11.5px}
   .proj-img::after{opacity:0}
   .proj::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:52px;border-radius:0 0 8px 8px;pointer-events:none;background:rgba(12,12,11,.5);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);transition:transform .5s var(--ease)}
-  .proj:first-child::after{height:76px}
+  .t1::after{height:76px}
   .proj:has(.ph-name)::after,.proj:has(.ph-word)::after{height:36px}
+  .proj-honda::after{background:rgba(255,255,255,.72) !important;border-top:1px solid color-mix(in srgb,var(--fleece) 60%,transparent)}
+  .proj-honda .proj-name,.proj-honda .proj-meta{color:var(--black);text-shadow:none}
+  .proj-honda .proj-meta{color:var(--stone)}
+  .proj-honda .hl{padding:42px 5% 56px}
+  .proj-honda .hl img{max-width:86%;max-height:86%}
   .proj:hover::after,.proj:focus-visible::after{transform:translateY(-5px)}
   .proj-name,.proj-meta{position:absolute;z-index:3;left:14px;right:14px;color:var(--ivory);pointer-events:none;transition:transform .5s var(--ease)}
   .proj-name{bottom:28px;margin:0;font-size:clamp(15px,1.15vw,19px);text-shadow:0 1px 10px rgba(0,0,0,.5)}
   .proj-meta{bottom:10px;margin:0;font-size:12.5px;color:rgba(236,230,215,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .proj:first-child .proj-name{bottom:40px;left:22px;font-size:clamp(26px,2.4vw,38px)}
-  .proj:first-child .proj-meta{bottom:16px;left:22px;font-size:15px}
+  .t1 .proj-name{bottom:40px;left:22px;font-size:clamp(26px,2.4vw,38px)}
+  .t1 .proj-meta{bottom:16px;left:22px;font-size:15px}
   .proj:hover .proj-name,.proj:hover .proj-meta,.proj:focus-visible .proj-name,.proj:focus-visible .proj-meta{transform:translateY(-5px)}
   .proj:has(.ph-name) .proj-name,.proj:has(.ph-word) .proj-name{display:none}
   .proj:has(.ph-name) .proj-meta,.proj:has(.ph-word) .proj-meta{bottom:11px}
@@ -531,7 +601,8 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .ph-name b{font-size:clamp(18px,1.6vw,26px)}
   .pp-word{font-size:clamp(26px,2.8vw,44px)}
 }
-@media (max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.services{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.proj-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.t1{grid-column:span 6}.t1 .proj-img{aspect-ratio:4/3}.t1 .proj-name{font-size:clamp(22px,3vw,30px)}.t2{grid-column:span 6}.t2 .proj-img{aspect-ratio:16/9}.t3{grid-column:span 3}.t3 .proj-img{aspect-ratio:4/3}.t3 .proj-name{font-size:15px}.t3 .proj-meta{font-size:12.5px}}
 @media (max-width:760px){
   :root{--bar-h:56px}
   .bar nav{gap:12px}
@@ -544,8 +615,14 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .w-role{text-align:right}
   .services{grid-template-columns:1fr;gap:28px}
   .tt-grid{grid-template-columns:1fr;max-width:540px}
-  .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-  .proj:last-child:nth-child(odd){grid-column:1/-1}
+  .proj-grid{gap:18px 14px}
+  .t1{grid-column:1/-1}.t1 .proj-img{aspect-ratio:16/10}
+  .t2{grid-column:span 6}.t2 .proj-img{aspect-ratio:4/3}
+  .t3{grid-column:span 6}.t3 .proj-img{aspect-ratio:16/9}
+  .hl-cap{font-size:8px;letter-spacing:.18em}
+  .osd-bl,.osd-br{bottom:10px}
+  .osd-tl,.osd-tr{top:10px}
+  .osd .corner{width:16px}
   .proj-meta{font-size:13px}
   .proj-dark{padding-top:22px;gap:8px}
   .proj-dark svg{width:22px;height:22px}
@@ -604,16 +681,28 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     </div>
     <div class="hero-shade"></div>
     <canvas class="grain" data-grain aria-hidden="true"></canvas>
+    <div class="osd" aria-hidden="true">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <span class="osd-tl"><span class="rec"></span>REC</span>
+      <span class="osd-tr"><small>SP</small><span class="batt"><i></i><i></i><i></i></span></span>
+      <span class="osd-bl" data-osd-date>DEC. 08 2026</span>
+      <span class="osd-br" data-osd-tc>0:00:00</span>
+    </div>
     <h1 class="hero-title"><span class="mark" aria-hidden="true"></span><span class="sr-only">headache production</span></h1>
     <div class="hero-foot">
-      <p class="hero-role"><span>camera operator &amp; vhs</span><span>Київ, Україна</span></p>
+      <p class="hero-role"><span>camera operator, vhs &amp; reels</span><span>Київ, Україна</span></p>
       <button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button>
     </div>
   </section>
 
+  <div class="ticker" role="region" aria-label="З ким працював">
+    <div class="ticker-track"><div style="display:flex"><span>Max Barskih</span><span>Tina Karol</span><span>Pepsi</span><span>Київстар ТБ</span><span>S.V.E.T. Festival</span><span>ZYN</span><span>Фокстрот</span><span>Andy Maxwell</span><span>UKRFEST</span><span>SEE ENSO</span></div><div style="display:flex" aria-hidden="true"><span>Max Barskih</span><span>Tina Karol</span><span>Pepsi</span><span>Київстар ТБ</span><span>S.V.E.T. Festival</span><span>ZYN</span><span>Фокстрот</span><span>Andy Maxwell</span><span>UKRFEST</span><span>SEE ENSO</span></div></div>
+  </div>
+
   <section class="vhs" id="vhs" data-tone="light">
     <div class="sec-head">
       <div>
+        <span class="sec-k">ch-01 · tape</span>
         <h2>shot on vhs</h2>
         <a class="vhs-handle" href="https://www.tiktok.com/@vhs.kyiv" target="_blank" rel="noopener">TikTok <b>@vhs.kyiv</b></a>
       </div>
@@ -629,62 +718,71 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   <section class="work" id="work" data-tone="white">
     <div class="sec-head">
       <div>
+        <span class="sec-k">ch-02 · work</span>
         <h2>projects</h2>
       </div>
-      <p>Концерти, тур, телеефір, DJ-сети, реклама, кліпи й подкасти. Натисніть на проєкт, щоб подивитися.</p>
+      <p>Концерти, тур, телеефір, DJ-сети, реклама, кліпи, подкасти й рілси. Натисніть на проєкт, щоб подивитися.</p>
     </div>
     <div class="proj-grid">
-      <button class="proj" type="button" data-open="tour">
+      <button class="proj t1" type="button" data-open="tour">
         <span class="proj-img"><img src="media/proj-max.jpg" alt="" loading="lazy"><span class="proj-tag">7 відео</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
         <span class="proj-name">Max Barskih</span>
         <span class="proj-meta">Тур «Сьогодні має сенс», оператор</span>
       </button>
-      <button class="proj" type="button" data-open="tina">
+      <button class="proj t1" type="button" data-open="tina">
         <span class="proj-img"><img src="media/proj-tina.jpg" alt="" loading="lazy"><span class="proj-tag">приватний</span><span class="proj-go"><span class="play" aria-hidden="true"></span>деталі</span></span>
         <span class="proj-name">Tina Karol</span>
         <span class="proj-meta">Концерт, оператор</span>
       </button>
-      <button class="proj" type="button" data-open="pepsi">
+      <button class="proj proj-honda t2" type="button" data-open="honda">
+        <span class="proj-img"><span class="hl"><img src="media/logo-honda-auto.png" alt="Honda" loading="lazy"><i aria-hidden="true"></i><img src="media/logo-honda-moto.png" alt="Honda motorcycles" loading="lazy"></span><span class="proj-tag">7 відео</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-name">Honda</span>
+        <span class="proj-meta">CR-V і CBR650R, рілси: зйомка й монтаж</span>
+      </button>
+      <button class="proj t2" type="button" data-open="pepsi">
         <span class="proj-img"><img src="media/proj-pepsi.jpg" alt="" loading="lazy"><span class="ph-word"><span class="pp-word">Pepsi</span><span class="pp-sub">commercial</span></span><span class="proj-tag">у монтажі</span><span class="proj-go"><span class="play" aria-hidden="true"></span>деталі</span></span>
         <span class="proj-name">Pepsi</span>
         <span class="proj-meta">Реклама, оператор</span>
       </button>
-      <button class="proj" type="button" data-open="kyivstar">
-        <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
-        <span class="proj-name">Київстар ТБ</span>
-        <span class="proj-meta">Трансляція з Острозького замку, оператор</span>
+      <button class="proj t2" type="button" data-open="foxtrot">
+        <span class="proj-img"><img src="media/proj-foxtrot.jpg" alt="" loading="lazy"><span class="proj-tag">огляд</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-name">Фокстрот</span>
+        <span class="proj-meta">«Огляд на що ХОЧ!», асистент оператора</span>
       </button>
-      <button class="proj" type="button" data-open="svet">
-        <span class="proj-img"><img src="media/proj-svet.jpg" alt="" loading="lazy"><span class="proj-tag">dj-сет</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
-        <span class="proj-name">S.V.E.T. Festival</span>
-        <span class="proj-meta">DJ-сет з прямою трансляцією, оператор</span>
-      </button>
-      <button class="proj" type="button" data-open="zyn">
+      <button class="proj t2" type="button" data-open="zyn">
         <span class="proj-img"><img src="media/proj-zyn.jpg" alt="" loading="lazy"><span class="proj-tag">vhs</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
         <span class="proj-name">ZYN</span>
         <span class="proj-meta">VHS-відео на Покоління фест, оператор</span>
       </button>
-      <button class="proj" type="button" data-open="andy">
+      <button class="proj t3" type="button" data-open="kyivstar">
+        <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-name">Київстар ТБ</span>
+        <span class="proj-meta">Трансляція з Острозького замку, оператор</span>
+      </button>
+      <button class="proj t3" type="button" data-open="andy">
         <span class="proj-img"><img src="media/proj-andy.jpg" alt="" loading="lazy"><span class="ph-shade"></span><span class="ph-name"><b>Andy Maxwell</b><small>без тебе не піду</small></span><span class="proj-tag">кліп</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
         <span class="proj-name">Andy Maxwell</span>
         <span class="proj-meta">Кліп, гафер</span>
       </button>
-      <button class="proj" type="button" data-open="podcast">
+      <button class="proj t3" type="button" data-open="podcast">
         <span class="proj-img"><img src="media/proj-podcast.jpg" alt="" loading="lazy"><span class="proj-tag">подкаст</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
         <span class="proj-name">Подкаст</span>
         <span class="proj-meta">Для університету, оператор</span>
       </button>
-      <button class="proj" type="button" data-open="foxtrot">
-        <span class="proj-img"><img src="media/proj-foxtrot.jpg" alt="" loading="lazy"><span class="proj-tag">огляд</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
-        <span class="proj-name">Фокстрот</span>
-        <span class="proj-meta">Огляди техніки, асистент оператора</span>
+      <button class="proj t3" type="button" data-open="svet">
+        <span class="proj-img"><img src="media/proj-svet.jpg" alt="" loading="lazy"><span class="proj-tag">dj-сет</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-name">S.V.E.T. Festival</span>
+        <span class="proj-meta">DJ-сет з прямою трансляцією, оператор</span>
       </button>
     </div>
   </section>
 
   <section class="tour" id="tour" data-tone="dark">
     <div class="sec-head">
-      <h2>on tour</h2>
+      <div>
+        <span class="sec-k">ch-03 · on the road</span>
+        <h2>on tour</h2>
+      </div>
       <p><span class="tour-sub">MAX BARSKIH «Сьогодні має сенс», 2026</span>Сім відео з туру: від ВДНГ до Франкфурта. Гортайте і дивіться прямо тут. Знімав разом з агенцією <a href="https://see-enso.com" target="_blank" rel="noopener">SEE ENSO</a>.</p>
     </div>
     <div class="rail" id="rail"></div>
@@ -697,9 +795,12 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 
   <section class="about" id="about" data-tone="light">
     <div class="about-top">
-      <h2>camera operator. vhs at heart.</h2>
+      <div>
+        <span class="sec-k">ch-04 · about</span>
+        <h2>camera operator. vhs at heart.</h2>
+      </div>
       <div class="about-text">
-        <p>Я оператор з Києва. Найбільше люблю знімати на VHS, а на великих проєктах працюю з тією технікою, яку потребує задача. У 2026-му проїхав з туром Макса Барських «Сьогодні має сенс» разом з агенцією SEE ENSO: Київ, Львів, Одеса, Франкфурт, Косино, Дніпро. Також був оператором прямої трансляції Київстар ТБ з Острозького замку, знімав DJ-сет на S.V.E.T. Festival, VHS-відео для ZYN, концерт Тіни Кароль, рекламу для Pepsi і працював гафером на кліпі Andy Maxwell.</p>
+        <p>Я оператор з Києва. Найбільше люблю знімати на VHS, а на великих проєктах працюю з тією технікою, яку потребує задача. У 2026-му проїхав з туром Макса Барських «Сьогодні має сенс» разом з агенцією SEE ENSO: Київ, Львів, Одеса, Франкфурт, Косино, Дніпро. Також був оператором прямої трансляції Київстар ТБ з Острозького замку, знімав DJ-сет на S.V.E.T. Festival, VHS-відео для ZYN, концерт Тіни Кароль, рекламу для Pepsi і працював гафером на кліпі Andy Maxwell. А ще сам знімаю й монтую рілси: як-от огляд Honda CBR650R у шоурумі, від зйомки до кольору й монтажу.</p>
         <p>headache production — це мій бренд, а не велика студія. Здебільшого я працюю оператором: сам або у складі команди проєкту. Зйомку, яку ми обговоримо, можу зробити від початку до кінця: ідея, світло, камера.</p>
       </div>
     </div>
@@ -708,6 +809,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <div><dt>concerts</dt><dd>Зйомка біля сцени й на сцені, з рук або у складі мультикамерної команди.</dd></div>
       <div><dt>tours</dt><dd>Виїзди з артистом: концерти, бекстейдж і влоги з дороги.</dd></div>
       <div><dt>clips &amp; ads</dt><dd>Оператор або гафер на кліпах і рекламних зйомках.</dd></div>
+      <div><dt>reels</dt><dd>Вертикальні ролики під ключ: зйомка, стабілізація, колір і монтаж у ритм музики.</dd></div>
     </dl>
   </section>
 
@@ -784,11 +886,20 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     kyivstar: { items: [{ yt:'IsP114x8_EU', img:'media/kyivstar-poster.jpg', lowBtn:true, city:'Київстар ТБ', venue:'Острозький замок, День Державного Прапора', date:'23.08.26', desc:'Оператор прямої трансляції. Знімали на Blackmagic URSA. Це фрагмент ефіру.' }] },
     svet:  { items: [{ ig:'DaQF0KYoOxh', url:'https://www.instagram.com/reel/DaQF0KYoOxh/', img:'media/svet-poster.jpg', poster:'p-svet', word:'S.V.E.T.', sub:'festival', city:'S.V.E.T. Festival', venue:'Арт-завод «Платформа», Київ', date:'', desc:'Оператор на DJ-сеті з прямою трансляцією: знімали на грін-скрині, і картинка одразу оброблялася моушн-дизайном на екранах. На сеті грали @kostyn_beatinside, @cherryua.me та інші.' }] },
     zyn:   { items: [{ ig:'DY2OAFwttjy', url:'https://www.instagram.com/reel/DY2OAFwttjy/', img:'media/zyn-poster.jpg', poster:'p-zyn', word:'ZYN', sub:'shot on vhs', city:'ZYN', venue:'Покоління фест, Дніпро', date:'', desc:'Відео у VHS-стилі на концерті MAX BARSKIH. Оператор.' }] },
-    podcast: { items: [{ yt:'bD7k-7W5v5I', img:'media/podcast-poster.jpg', city:'Подкаст', venue:'Геологічний музей КНУ ім. Шевченка, Київ', date:'', desc:'Оператор на зйомці подкасту для університету. Знімали просто в залі музею, серед експонатів.' }] },
+    podcast: { items: [{ pic:true, img:'media/podcast-poster.jpg', city:'Подкаст', venue:'Геологічний музей КНУ ім. Шевченка, Київ', date:'', desc:'Оператор на зйомці подкасту для університету. Знімали просто в залі музею, серед експонатів.' }] },
     foxtrot: { items: [
-      { yt:'5He9ehwKcVc', img:'media/foxtrot-thumb.jpg', city:'Фокстрот', venue:'«Огляд на що хоч», асистент оператора', date:'', desc:'Допомагав головному оператору на зйомках оглядів техніки: трохи знімав сам і переставляв світло.' },
+      { yt:'bD7k-7W5v5I', start:150, img:'media/foxtrot-cover.jpg', sm:'media/sm-foxtrot-cover.jpg', city:'Фокстрот', venue:'«Огляд на що ХОЧ!», випуск 12, асистент оператора', date:'', desc:'«Бебі-бос 24/7 — місія можлива!» Допомагав головному оператору на зйомках оглядів техніки: трохи знімав сам і переставляв світло.' },
       { pic:true, img:'media/foxtrot-poster.jpg', city:'Фокстрот', venue:'на знімальному майданчику', date:'', desc:'Студія, де знімали огляди.' },
       { vid:'media/foxtrot-bts.mp4', img:'media/foxtrot-bts.jpg', city:'Фокстрот', venue:'бекстейдж', date:'', desc:'Я на стабілізаторі на знімальному майданчику.' }
+    ] },
+    honda: { items: [
+      { vid:'media/honda-cbr650r.mp4', img:'media/honda-poster.jpg', sound:true, city:'Honda CBR650R', venue:'рілс-огляд у шоурумі', date:'2026', desc:'Знімав з рук і зібрав усе сам: стабілізація, трекінг фар зі світловими променями, кольорокорекція, шумодав і монтаж у ритм треку.' },
+      { vid:'media/honda-cbr650r-clean.mp4', img:'media/honda-clean-poster.jpg', sound:true, city:'Honda CBR650R', venue:'версія без ефекту фар', date:'2026', desc:'Та сама зйомка й монтаж, але без доданого світла фар.' },
+      { vid:'media/honda-cbr650r-gopro.mp4', img:'media/honda-cbr650r-gopro.jpg', sound:true, city:'Honda CBR650R', venue:'рілс, зйомка на GoPro', date:'2026', desc:'Динамічні проходки навколо мотоцикла на ширококутну камеру.' },
+      { vid:'media/honda-cbr650r-short.mp4', img:'media/honda-cbr650r-short.jpg', sound:true, city:'Honda CBR650R', venue:'короткий рілс', date:'2026', desc:'Коротка версія на 13 секунд: деталі мотоцикла в ритм музики.' },
+      { vid:'media/honda-crv.mp4', img:'media/honda-crv.jpg', sound:true, city:'Honda CR-V', venue:'рілс у шоурумі', date:'2026', desc:'Екстер\'єр і салон кросовера: решітка, диски, сидіння, панорамний дах.' },
+      { vid:'media/honda-crv-gopro.mp4', img:'media/honda-crv-gopro.jpg', sound:true, city:'Honda CR-V', venue:'рілс, зйомка на GoPro', date:'2026', desc:'Проходка навколо авто на ширококутну камеру, багажник і салон.' },
+      { vid:'media/honda-crv-review.mp4', img:'media/honda-crv-review.jpg', sound:true, city:'Honda CR-V', venue:'відеоогляд', date:'2026', desc:'Довший огляд на 43 секунди: авто ззовні й усередині, без тексту на екрані.' }
     ] },
     pepsi: { items: [{ note:true, kicker:'у монтажі', title:'pepsi', text:'Ролик ще монтується. Реліз відкладено: 29 серпня російський удар пошкодив виробництво PepsiCo на Миколаївщині. Покажемо, щойно відео вийде.', city:'Pepsi', venue:'commercial, оператор', date:'', desc:'' }] }
   };
@@ -1043,13 +1154,13 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       return `<div class="slide slide-pic" data-i="${i}"><img src="${it.img}" alt="" draggable="false"></div>`;
     }
     if (it.vid){
-      return `<div class="slide slide-vid" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" muted loop playsinline preload="metadata"></video></div>`;
+      return `<div class="slide slide-vid" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}"${it.sound ? ' controls data-sound' : ' muted'} loop playsinline preload="metadata"></video></div>`;
     }
     if (it.ig){
       if (it.img) return `<div class="slide slide-ig" data-i="${i}"><img src="${it.img}" alt="" draggable="false"><a class="go" href="${it.url}" target="_blank" rel="noopener"><span><span class="play"></span>дивитися в Instagram</span></a></div>`;
       return `<div class="slide slide-ig" data-i="${i}"><div class="ig-poster poster ${it.poster}"><span class="pp-fx"></span><span class="pp-fx"></span><span class="pp-word">${it.word}</span><span class="pp-sub">${it.sub}</span></div><a class="go" href="${it.url}" target="_blank" rel="noopener"><span><span class="play"></span>дивитися в Instagram</span></a></div>`;
     }
-    const url = `https://www.youtube.com/watch?v=${it.yt}`;
+    const url = `https://www.youtube.com/watch?v=${it.yt}${it.start ? `&t=${it.start}s` : ''}`;
     const go = canEmbed
       ? `<button class="go" type="button" data-play="${i}" aria-label="Дивитися"><span><span class="play"></span>дивитися</span></button>`
       : `<a class="go" href="${url}" target="_blank" rel="noopener"><span><span class="play"></span>дивитися на YouTube</span></a>`;
@@ -1065,7 +1176,10 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     track.classList.toggle('drag', !!instant);
     track.style.transform = `translateX(${-idx * 100}%)`;
     const it = items[idx];
-    track.querySelectorAll('.slide-vid video').forEach(v => { if (v.closest('.slide').dataset.i == idx) { v.play().catch(() => {}); } else { v.pause(); } });
+    track.querySelectorAll('.slide-vid video').forEach(v => {
+      if (v.closest('.slide').dataset.i == idx){ v.play().catch(() => { if (!v.muted){ v.muted = true; v.play().catch(() => {}); } }); }
+      else v.pause();
+    });
     modal.classList.toggle('is-note', !!it.note);
     elCur.textContent = pad(idx + 1); elTotal.textContent = pad(items.length);
     elTitle.textContent = it.city;
@@ -1073,7 +1187,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     elDesc.textContent = it.desc || '';
     modal.classList.toggle('is-ig', !!it.ig);
     elYt.hidden = !(it.yt || it.ig);
-    if (it.yt){ elYt.href = `https://www.youtube.com/watch?v=${it.yt}`; elYt.textContent = 'дивитися на YouTube'; }
+    if (it.yt){ elYt.href = `https://www.youtube.com/watch?v=${it.yt}${it.start ? `&t=${it.start}s` : ''}`; elYt.textContent = 'дивитися на YouTube'; }
     if (it.ig){ elYt.href = it.url; elYt.textContent = 'дивитися в Instagram'; }
     thumbs.querySelectorAll('.thumb').forEach((t, i) => { t.setAttribute('aria-current', i === idx ? 'true' : 'false'); if (i === idx) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: instant ? 'auto' : 'smooth' }); });
     if (instant) requestAnimationFrame(() => track.classList.remove('drag'));
@@ -1084,7 +1198,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     if (!it || !slide || slide.querySelector('iframe')) return;
     const f = document.createElement('iframe');
     f.className = 'yt-frame';
-    f.src = `https://www.youtube-nocookie.com/embed/${it.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+    f.src = `https://www.youtube-nocookie.com/embed/${it.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1${it.start ? `&start=${it.start}` : ''}`;
     f.title = `${it.city}, ${it.venue}`;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -1132,7 +1246,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   /* swipe between videos */
   let sx = 0, sy = 0, sdx = 0, swiping = false, locked = null;
   stage.addEventListener('pointerdown', e => {
-    if (items.length < 2 || e.target.closest('iframe')) return;
+    if (items.length < 2 || e.target.closest('iframe,video[controls]')) return;
     swiping = true; locked = null; sx = e.clientX; sy = e.clientY; sdx = 0;
   });
   stage.addEventListener('pointermove', e => {
@@ -1152,6 +1266,29 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   stage.addEventListener('pointerup', endSwipe);
   stage.addEventListener('pointercancel', endSwipe);
   stage.addEventListener('pointerleave', endSwipe);
+
+  /* ---------- camcorder viewfinder: live date stamp + tape counter ---------- */
+  const osdDate = hero.querySelector('[data-osd-date]'), osdTc = hero.querySelector('[data-osd-tc]');
+  if (osdDate && osdTc){
+    const MON = ['JAN.','FEB.','MAR.','APR.','MAY','JUN.','JUL.','AUG.','SEP.','OCT.','NOV.','DEC.'];
+    const t0 = performance.now();
+    const tickOsd = () => {
+      const d = new Date(), h = d.getHours();
+      osdDate.innerHTML = `${h < 12 ? 'AM' : 'PM'} ${(h % 12) || 12}:${pad(d.getMinutes())}<br>${MON[d.getMonth()]} ${pad(d.getDate())} ${d.getFullYear()}`;
+      const s = Math.floor((performance.now() - t0) / 1000);
+      osdTc.textContent = `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+    };
+    tickOsd(); setInterval(() => { if (heroVisible) tickOsd(); }, 1000);
+    osdDate.style.lineHeight = '1.35';
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  if (!reduce && 'IntersectionObserver' in window){
+    const els = [...document.querySelectorAll('.proj,.tt,.card,.services > div,.links li')];
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin:'0px 0px -6% 0px', threshold:0.06 });
+    els.forEach(el => { const n = [...el.parentElement.children].indexOf(el); el.style.setProperty('--d', `${Math.min(n, 6) * 60}ms`); io.observe(el); });
+    document.documentElement.classList.add('rv');
+  }
 })();
 </script>
 </body>
