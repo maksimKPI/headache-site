@@ -240,18 +240,39 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .ph-name.big b{font-size:clamp(34px,5.2vw,74px)}
 .ph-name.big small{font-size:clamp(11px,1.2vw,15px)}
 .proj-go{
-  position:absolute;z-index:3;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;
-  padding:8px 13px 8px 11px;border-radius:999px;background:var(--ivory);color:#000;
-  font-size:13px;font-weight:500;font-stretch:112%;line-height:1;
-  opacity:0;transform:translateY(6px);transition:opacity .35s var(--ease),transform .35s var(--ease);
+  position:absolute;z-index:3;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;display:grid;place-items:center;color:var(--ivory);pointer-events:none;
+  opacity:0;transform:scale(.72) rotate(-25deg);transition:opacity .4s var(--ease),transform .7s var(--ease);
 }
-.proj-go .play{border-left-width:7px;border-top-width:4.5px;border-bottom-width:4.5px}
+.proj-go::before,.pv-big::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(10,10,9,.34);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 0 0 1px rgba(232,225,207,.14)}
+.go-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 14s linear infinite}
+.go-ring text{font-size:9px;font-weight:600;font-stretch:125%;letter-spacing:.2em;fill:currentColor}
+.go-core{
+  position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ivory);
+  background:rgba(12,12,11,.3);border:1px solid color-mix(in srgb,var(--ivory) 75%,transparent);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 12px 30px -12px rgba(0,0,0,.7);
+  transition:background-color .35s var(--ease),color .35s var(--ease),transform .5s var(--ease);
+}
+.go-core .play{border-left-width:13px;border-top-width:8px;border-bottom-width:8px;margin-left:4px}
+.go-arrow{width:18px;height:18px}
+.proj:hover .go-core,.proj:focus-visible .go-core{background:var(--ivory);color:var(--black)}
+.proj-honda .proj-go{color:var(--black)}
+.proj-honda .proj-go::before{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.proj-honda .go-core{color:var(--black);background:rgba(255,255,255,.4);border-color:rgba(0,0,0,.55)}
+.proj-honda:hover .go-core{background:var(--black);color:var(--ivory)}
+@keyframes spin{to{transform:rotate(360deg)}}
 .proj:hover .proj-img,.proj:focus-visible .proj-img{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(0,0,0,.6)}
 .proj:hover .proj-img::after,.proj:focus-visible .proj-img::after{opacity:1}
 .proj:hover .proj-go,.proj:focus-visible .proj-go{opacity:1;transform:none}
+.t3 .proj-go{transform:scale(.6) rotate(-25deg)}
+.t3.proj:hover .proj-go,.t3.proj:focus-visible .proj-go{transform:scale(.86)}
 .proj:hover .proj-img img{transform:scale(1.05);filter:saturate(1.08)}
 @media (hover:none){
-  .proj-go{opacity:1;transform:none;padding:6px 10px 6px 9px;font-size:11px;top:8px;right:8px;bottom:auto}
+  .proj-go,.t3 .proj-go{opacity:1;transform:none;left:auto;right:8px;top:8px;margin:0;width:38px;height:38px}
+  .proj-go .go-ring,.proj-go::before{display:none}
+  .go-core{width:38px;height:38px}
+  .go-core .play{border-left-width:10px;border-top-width:6px;border-bottom-width:6px;margin-left:3px}
+  .go-arrow{width:15px;height:15px}
 }
 
 /* hover preview */
@@ -509,7 +530,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   padding:var(--tkp) 0;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
   border-top:1px solid rgba(232,225,207,.12);
   -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
-  opacity:0;transition:opacity 1s .7s var(--ease);
+  opacity:0;transition:opacity .8s .2s var(--ease);
 }
 .hero.media-on .ticker{opacity:1}
 .ticker{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -517,7 +538,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .ticker-track{display:flex;width:max-content;will-change:transform}
 .tk-set{display:flex;align-items:center}
 .tk-set span{display:inline-flex;align-items:center;gap:clamp(22px,2.8vw,44px);padding-right:clamp(22px,2.8vw,44px);height:calc(var(--u) * 1.55)}
-.tk-set img{display:block;height:calc(var(--u) * var(--k));width:auto;user-select:none;-webkit-user-drag:none;opacity:.94}
+.tk-set img{display:block;height:calc(var(--u) * var(--k));width:auto;transform:translateY(calc(var(--u) * var(--y,0)));user-select:none;-webkit-user-drag:none;opacity:.94}
 .tk-set span::after{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.7)}
 .hero-foot{bottom:calc(var(--u) * 1.55 + var(--tkp) * 2 + clamp(14px,2vw,26px))}
 
@@ -556,15 +577,26 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .pv-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--ivory)}
 .pv-bar i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 4px rgba(232,225,207,.18);transform:translateY(-50%) scale(0);transition:transform .2s var(--ease)}
 .pv-bar:hover i::after,.pv-bar.drag i::after{transform:translateY(-50%) scale(1)}
-.pv-big{appearance:none;border:0;position:absolute;left:50%;top:50%;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;border-radius:999px;
-  background:var(--ivory);color:var(--black);font-size:15px;font-weight:500;font-stretch:112%;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);
-  transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .35s var(--ease)}
-.pv-big .play{border-left-color:currentColor}
-.slide-vid.paused .pv-big{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.pv-big{appearance:none;border:0;padding:0;background:none;position:absolute;left:50%;top:50%;z-index:3;width:132px;height:132px;margin:-66px 0 0 -66px;
+  display:grid;place-items:center;color:var(--ivory);cursor:pointer;opacity:0;pointer-events:none;transform:scale(.75) rotate(-25deg);transition:opacity .35s var(--ease),transform .6s var(--ease)}
+.pv-big .go-core{width:76px;height:76px}
+.pv-big .go-core .play{border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:6px}
+.pv-big .go-ring text{font-size:8.5px}
+.pv-big:hover .go-core,.pv-big:focus-visible .go-core{background:var(--ivory);color:var(--black);transform:scale(1.06)}
+.slide-vid.paused .pv-big{opacity:1;transform:none;pointer-events:auto}
 .slide-vid .i-pause,.slide-vid.playing .i-play,.slide-vid .i-mut,.slide-vid.muted .i-snd{display:none}
 .slide-vid.playing .i-pause,.slide-vid.muted .i-mut{display:block}
 .slide-vid:fullscreen{background:#000}
-@media (max-width:760px){ .pv-ui{padding-top:36px;gap:4px} .pv-btn{width:32px;height:32px} .pv-time{font-size:12px} .pv-big{font-size:14px;padding:10px 16px 10px 13px} }
+.pv-snd{display:flex;align-items:center;border-radius:999px;transition:background-color .3s var(--ease)}
+.pv-vol{-webkit-appearance:none;appearance:none;width:0;height:36px;margin:0;padding:0;background:transparent;cursor:pointer;opacity:0;transition:width .35s var(--ease),opacity .25s var(--ease),margin .35s var(--ease)}
+.pv-snd:hover .pv-vol,.pv-snd:focus-within .pv-vol,.pv-vol.drag{width:92px;opacity:1;margin:0 12px 0 8px}
+.pv-snd:hover,.pv-snd:focus-within{background:rgba(0,0,0,.3)}
+.pv-vol::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--ivory) var(--v,100%),rgba(232,225,207,.26) var(--v,100%))}
+.pv-vol::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--ivory) var(--v,100%),rgba(232,225,207,.26) var(--v,100%))}
+.pv-vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:var(--ivory);border:0;box-shadow:0 0 0 4px rgba(232,225,207,.18)}
+.pv-vol::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ivory);border:0}
+@media (hover:none){ .pv-vol{display:none} }
+@media (max-width:760px){ .pv-ui{padding-top:36px;gap:4px} .pv-btn{width:32px;height:32px} .pv-time{font-size:12px} .pv-big{transform:scale(.6) rotate(-25deg)} .slide-vid.paused .pv-big{transform:scale(.8)} }
 
 /* tile grows into the player */
 .morph-ghost{position:fixed;z-index:101;margin:0 !important;overflow:hidden;pointer-events:none;transform:none !important;aspect-ratio:auto !important;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);will-change:top,left,width,height}
@@ -619,7 +651,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .proj:hover .proj-name,.proj:hover .proj-meta,.proj:focus-visible .proj-name,.proj:focus-visible .proj-meta{transform:translateY(-5px)}
   .proj:has(.ph-name) .proj-name,.proj:has(.ph-word) .proj-name{display:none}
   .proj:has(.ph-name) .proj-meta,.proj:has(.ph-word) .proj-meta{bottom:11px}
-  .proj-go{top:10px;right:10px;bottom:auto;padding:7px 12px 7px 10px;font-size:12px}
   .ph-name b{font-size:clamp(18px,1.6vw,26px)}
   .pp-word{font-size:clamp(26px,2.8vw,44px)}
 }
@@ -678,6 +709,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ring-path" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs></svg>
 
 <header class="bar" data-on="dark">
   <a class="bar-logo" href="#top" aria-label="headache production, на початок"><span class="mark"></span></a>
@@ -706,7 +738,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button>
     </div>
     <div class="ticker" role="region" aria-label="З ким працював">
-      <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:0.82" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:0.82" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
+      <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
     </div>
   </section>
 
@@ -734,52 +766,52 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     </div>
     <div class="proj-grid">
       <button class="proj t1" type="button" data-open="tour">
-        <span class="proj-img"><img src="media/proj-max.jpg" alt="" loading="lazy"><span class="proj-tag">7 відео</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-max.jpg" alt="" loading="lazy"><span class="proj-tag">7 відео</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Max Barskih</span>
         <span class="proj-meta">Тур «Сьогодні має сенс», оператор</span>
       </button>
       <button class="proj t1" type="button" data-open="tina">
-        <span class="proj-img"><img src="media/proj-tina.jpg" alt="" loading="lazy"><span class="proj-tag">приватний</span><span class="proj-go"><span class="play" aria-hidden="true"></span>деталі</span></span>
+        <span class="proj-img"><img src="media/proj-tina.jpg" alt="" loading="lazy"><span class="proj-tag">приватний</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДЕТАЛІ • ДЕТАЛІ • </textPath></text></svg><span class="go-core"><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span></span>
         <span class="proj-name">Tina Karol</span>
         <span class="proj-meta">Концерт, оператор</span>
       </button>
       <button class="proj proj-honda t2" type="button" data-open="honda">
-        <span class="proj-img"><span class="hl"><img src="media/logo-honda-auto.png" alt="Honda" loading="lazy"><i aria-hidden="true"></i><img src="media/logo-honda-moto.png" alt="Honda motorcycles" loading="lazy"></span><span class="proj-tag">6 відео</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><span class="hl"><img src="media/logo-honda-auto.png" alt="Honda" loading="lazy"><i aria-hidden="true"></i><img src="media/logo-honda-moto.png" alt="Honda motorcycles" loading="lazy"></span><span class="proj-tag">6 відео</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Honda</span>
         <span class="proj-meta">CR-V і CBR650R, рілси: зйомка й монтаж</span>
       </button>
       <button class="proj t2" type="button" data-open="pepsi">
-        <span class="proj-img"><img src="media/proj-pepsi.jpg" alt="" loading="lazy"><span class="ph-word"><span class="pp-word">Pepsi</span><span class="pp-sub">commercial</span></span><span class="proj-tag">у монтажі</span><span class="proj-go"><span class="play" aria-hidden="true"></span>деталі</span></span>
+        <span class="proj-img"><img src="media/proj-pepsi.jpg" alt="" loading="lazy"><span class="ph-word"><span class="pp-word">Pepsi</span><span class="pp-sub">commercial</span></span><span class="proj-tag">у монтажі</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДЕТАЛІ • ДЕТАЛІ • </textPath></text></svg><span class="go-core"><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span></span>
         <span class="proj-name">Pepsi</span>
         <span class="proj-meta">Реклама, оператор</span>
       </button>
       <button class="proj t2" type="button" data-open="foxtrot">
-        <span class="proj-img"><img src="media/proj-foxtrot.jpg" alt="" loading="lazy"><span class="proj-tag">огляд</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-foxtrot.jpg" alt="" loading="lazy"><span class="proj-tag">огляд</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Фокстрот</span>
         <span class="proj-meta">«Огляд на що ХОЧ!», асистент оператора</span>
       </button>
       <button class="proj t2" type="button" data-open="zyn">
-        <span class="proj-img"><img src="media/proj-zyn.jpg" alt="" loading="lazy"><span class="proj-tag">vhs</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-zyn.jpg" alt="" loading="lazy"><span class="proj-tag">vhs</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">ZYN</span>
         <span class="proj-meta">VHS-відео на Покоління фест, оператор</span>
       </button>
       <button class="proj t3" type="button" data-open="kyivstar">
-        <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Київстар ТБ</span>
         <span class="proj-meta">Трансляція з Острозького замку, оператор</span>
       </button>
       <button class="proj t3" type="button" data-open="andy">
-        <span class="proj-img"><img src="media/proj-andy.jpg" alt="" loading="lazy"><span class="ph-shade"></span><span class="ph-name"><b>Andy Maxwell</b><small>без тебе не піду</small></span><span class="proj-tag">кліп</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-andy.jpg" alt="" loading="lazy"><span class="ph-shade"></span><span class="ph-name"><b>Andy Maxwell</b><small>без тебе не піду</small></span><span class="proj-tag">кліп</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Andy Maxwell</span>
         <span class="proj-meta">Кліп, гафер</span>
       </button>
       <button class="proj t3" type="button" data-open="podcast">
-        <span class="proj-img"><img src="media/proj-podcast.jpg" alt="" loading="lazy"><span class="proj-tag">подкаст</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-podcast.jpg" alt="" loading="lazy"><span class="proj-tag">подкаст</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Подкаст</span>
         <span class="proj-meta">Для університету, оператор</span>
       </button>
       <button class="proj t3" type="button" data-open="svet">
-        <span class="proj-img"><img src="media/proj-svet.jpg" alt="" loading="lazy"><span class="proj-tag">dj-сет</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><img src="media/proj-svet.jpg" alt="" loading="lazy"><span class="proj-tag">dj-сет</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">S.V.E.T. Festival</span>
         <span class="proj-meta">DJ-сет з прямою трансляцією, оператор</span>
       </button>
@@ -1174,11 +1206,11 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     }
     if (it.vid){
       if (it.sound) return `<div class="slide slide-vid has-ui paused" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" loop playsinline preload="metadata"></video>`
-        + `<button class="pv-big" type="button" data-pv="play"><span class="play" aria-hidden="true"></span>дивитися</button>`
+        + `<button class="pv-big" type="button" data-pv="play" aria-label="Дивитися"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></button>`
         + `<div class="pv-ui"><div class="pv-bar" data-pv="seek" role="slider" aria-label="Перемотка" tabindex="-1"><span><i></i></span></div>`
         + `<div class="pv-row"><button class="pv-btn pv-play" type="button" data-pv="play" aria-label="Відтворити або пауза"><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13.2 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx=".6"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6"/></svg></button>`
         + `<span class="pv-time">0:00 <b>/ 0:00</b></span>`
-        + `<button class="pv-btn" type="button" data-pv="mute" aria-label="Звук"><svg class="i-snd" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h2.6L8.6 3v10L5.1 10H2.5z" fill="currentColor" stroke="none"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.8a6 6 0 0 1 0 8.4"/></svg><svg class="i-mut" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 6h2.6L8.6 3v10L5.1 10H2.5z" fill="currentColor" stroke="none"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg></button>`
+        + `<span class="pv-snd"><button class="pv-btn" type="button" data-pv="mute" aria-label="Звук"><svg class="i-snd" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h2.6L8.6 3v10L5.1 10H2.5z" fill="currentColor" stroke="none"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.8a6 6 0 0 1 0 8.4"/></svg><svg class="i-mut" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 6h2.6L8.6 3v10L5.1 10H2.5z" fill="currentColor" stroke="none"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg></button><input class="pv-vol" type="range" min="0" max="1" step="0.02" value="1" aria-label="Гучність"></span>`
         + `<button class="pv-btn" type="button" data-pv="fs" aria-label="На весь екран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div></div></div>`;
       return `<div class="slide slide-vid" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" muted loop playsinline preload="metadata"></video></div>`;
     }
@@ -1232,11 +1264,20 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   }
 
   /* ---------- own controls for local videos ---------- */
+  let pvVol = 1;
   const fmtT = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
   function initPV(sl){
     const v = sl.querySelector('video'), bar = sl.querySelector('.pv-bar'), fill = bar.querySelector('i'), time = sl.querySelector('.pv-time');
     let idleT = 0, downX = 0, downY = 0;
-    const sync = () => { sl.classList.toggle('playing', !v.paused); sl.classList.toggle('paused', v.paused); sl.classList.toggle('muted', v.muted); };
+    const vol = sl.querySelector('.pv-vol');
+    v.volume = pvVol;
+    const sync = () => {
+      sl.classList.toggle('playing', !v.paused); sl.classList.toggle('paused', v.paused); sl.classList.toggle('muted', v.muted || v.volume === 0);
+      const lv = v.muted ? 0 : v.volume; vol.value = lv; vol.style.setProperty('--v', `${lv * 100}%`);
+    };
+    vol.addEventListener('input', () => { const lv = Number(vol.value); v.volume = lv; v.muted = lv === 0; if (lv) pvVol = lv; });
+    vol.addEventListener('pointerdown', e => { e.stopPropagation(); vol.classList.add('drag'); });
+    ['pointerup','pointercancel','blur'].forEach(t => vol.addEventListener(t, () => vol.classList.remove('drag')));
     const tick = () => { const d = v.duration || 0; fill.style.width = d ? `${(v.currentTime / d) * 100}%` : '0'; time.innerHTML = `${fmtT(v.currentTime)} <b>/ ${fmtT(d)}</b>`; };
     const poke = () => { sl.classList.remove('idle'); clearTimeout(idleT); if (!v.paused) idleT = setTimeout(() => sl.classList.add('idle'), 2200); };
     ['play','pause','volumechange'].forEach(t => v.addEventListener(t, () => { sync(); poke(); }));
@@ -1248,7 +1289,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       if (b){
         const a = b.dataset.pv;
         if (a === 'play') v.paused ? v.play().catch(() => {}) : v.pause();
-        else if (a === 'mute'){ v.muted = !v.muted; if (!v.muted && !v.volume) v.volume = 1; }
+        else if (a === 'mute'){ v.muted = !v.muted; if (!v.muted && !v.volume) v.volume = pvVol || 1; }
         else if (a === 'fs'){
           if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
           else if (sl.requestFullscreen) sl.requestFullscreen().catch(() => {});
@@ -1357,7 +1398,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   /* swipe between videos */
   let sx = 0, sy = 0, sdx = 0, swiping = false, locked = null;
   stage.addEventListener('pointerdown', e => {
-    if (items.length < 2 || e.target.closest('iframe,.pv-ui,.pv-big')) return;
+    if (items.length < 2 || e.target.closest('iframe,.pv-ui,.pv-big,.pv-vol')) return;
     swiping = true; locked = null; sx = e.clientX; sy = e.clientY; sdx = 0;
   });
   stage.addEventListener('pointermove', e => {
@@ -1401,7 +1442,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     const measure = () => {
       const old = S; S = tkSet.offsetWidth; if (!S) return;
       base = -(S / 42) * SPEED;                            // one full loop in 42 s
-      if (!old) x = -(S - Math.min(innerWidth * 0.16, 220));   // Max Barskih starts already in view
+      if (!old) x = 0;                                     // Andy Maxwell passes first, then Max Barskih
       wrap(); paint();
     };
     const frame = t => {
@@ -1419,7 +1460,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     };
     Promise.all([...tkSet.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => {
       measure(); v = base;
-      setTimeout(() => { started = true; run(true); }, 1300);   // let the logos fade in before they move
+      started = true; run(true);
     });
     addEventListener('resize', measure);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(true); }).observe(tkBox);
