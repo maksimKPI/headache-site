@@ -243,7 +243,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   position:absolute;z-index:3;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;display:grid;place-items:center;color:var(--ivory);pointer-events:none;
   opacity:0;transform:scale(.72) rotate(-25deg);transition:opacity .4s var(--ease),transform .7s var(--ease);
 }
-.proj-go::before,.pv-big::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(10,10,9,.34);
+.proj-go::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(10,10,9,.34);
   -webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:inset 0 0 0 1px rgba(232,225,207,.14)}
 .go-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 14s linear infinite}
 .go-ring text{font-size:9px;font-weight:600;font-stretch:125%;letter-spacing:.2em;fill:currentColor}
@@ -261,6 +261,16 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .proj-honda .go-core{color:var(--black);background:rgba(255,255,255,.4);border-color:rgba(0,0,0,.55)}
 .proj-honda:hover .go-core{background:var(--black);color:var(--ivory)}
 @keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:hover) and (pointer:fine){ .proj-go{display:none} .proj{cursor:none} }
+.cur-go{position:fixed;left:0;top:0;z-index:90;pointer-events:none;will-change:transform}
+.cur-in{width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--black);
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.55);transform:scale(0);transition:transform .5s var(--ease),background-color .3s,color .3s}
+.cur-go.on .cur-in{transform:scale(1)}
+.cur-go.down .cur-in{transform:scale(.86)}
+.cur-in .play{border-left-width:13px;border-top-width:8px;border-bottom-width:8px;margin-left:4px}
+.cur-in .go-arrow{width:20px;height:20px;display:none}
+.cur-go.arr .go-arrow{display:block}.cur-go.arr .play{display:none}
+.cur-go.dark .cur-in{background:var(--black);color:var(--ivory)}
 .proj:hover .proj-img,.proj:focus-visible .proj-img{transform:translateY(-5px);box-shadow:0 22px 40px -20px rgba(0,0,0,.6)}
 .proj:hover .proj-img::after,.proj:focus-visible .proj-img::after{opacity:1}
 .proj:hover .proj-go,.proj:focus-visible .proj-go{opacity:1;transform:none}
@@ -433,13 +443,20 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .links a:hover .v{background-size:100% 1px}
 
 /* partner + lockup glow */
-.glow{color:var(--dim);transition:color .5s var(--ease),filter .5s var(--ease)}
-.glow:hover,.glow:focus-visible{color:var(--ivory);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ivory) 55%,transparent)) drop-shadow(0 0 2px color-mix(in srgb,var(--ivory) 70%,transparent))}
+.glow{position:relative;color:var(--dim);transition:color .9s var(--ease)}
+.glow:hover,.glow:focus-visible{color:var(--ivory)}
+.glow-box{position:relative;display:block}
+.halo{position:absolute;inset:0;display:block;color:var(--ivory);pointer-events:none;
+  filter:blur(10px);opacity:0;transform:translateZ(0);will-change:opacity;transition:opacity 1.1s var(--ease)}
+.halo.tight{filter:blur(2.5px)}
+.halo > span{width:100% !important;color:inherit !important}
+.glow:hover .halo,.glow:focus-visible .halo,.partner:hover .halo,.partner:focus-visible .halo{opacity:.7}
+.glow:hover .halo.tight,.glow:focus-visible .halo.tight,.partner:hover .halo.tight,.partner:focus-visible .halo.tight{opacity:.55}
 .partner{display:inline-flex;flex-direction:column;gap:12px;margin-top:56px;text-decoration:none}
 .partner .k{font-size:13px;color:var(--ash);transition:color .5s var(--ease)}
-.partner .see{width:clamp(170px,18vw,230px);color:#6d6a62;transition:color .5s var(--ease),filter .5s var(--ease)}
+.partner .see{width:clamp(170px,18vw,230px);color:#6d6a62;transition:color .9s var(--ease)}
 .partner:hover .k{color:var(--ivory)}
-.partner:hover .see,.partner:focus-visible .see{color:var(--ivory);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ivory) 55%,transparent))}
+.partner:hover .see,.partner:focus-visible .see{color:var(--ivory)}
 
 .lockup{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(18px,4vw,64px);margin:clamp(64px,8vw,120px) 0 clamp(40px,5vw,72px)}
 .lockup a{display:block;text-decoration:none}
@@ -577,13 +594,13 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .pv-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--ivory)}
 .pv-bar i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 4px rgba(232,225,207,.18);transform:translateY(-50%) scale(0);transition:transform .2s var(--ease)}
 .pv-bar:hover i::after,.pv-bar.drag i::after{transform:translateY(-50%) scale(1)}
-.pv-big{appearance:none;border:0;padding:0;background:none;position:absolute;left:50%;top:50%;z-index:3;width:132px;height:132px;margin:-66px 0 0 -66px;
-  display:grid;place-items:center;color:var(--ivory);cursor:pointer;opacity:0;pointer-events:none;transform:scale(.75) rotate(-25deg);transition:opacity .35s var(--ease),transform .6s var(--ease)}
-.pv-big .go-core{width:76px;height:76px}
-.pv-big .go-core .play{border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:6px}
-.pv-big .go-ring text{font-size:8.5px}
-.pv-big:hover .go-core,.pv-big:focus-visible .go-core{background:var(--ivory);color:var(--black);transform:scale(1.06)}
+.pv-big{appearance:none;border:0;padding:0;position:absolute;left:50%;top:50%;z-index:3;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+  display:grid;place-items:center;background:var(--ivory);color:var(--black);cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.6);
+  opacity:0;pointer-events:none;transform:scale(.8);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.pv-big .play{border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:6px}
+.pv-big:hover{transform:scale(1.06)}
 .slide-vid.paused .pv-big{opacity:1;transform:none;pointer-events:auto}
+.slide-vid.paused .pv-big:hover{transform:scale(1.06)}
 .slide-vid .i-pause,.slide-vid.playing .i-play,.slide-vid .i-mut,.slide-vid.muted .i-snd{display:none}
 .slide-vid.playing .i-pause,.slide-vid.muted .i-mut{display:block}
 .slide-vid:fullscreen{background:#000}
@@ -596,7 +613,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .pv-vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:var(--ivory);border:0;box-shadow:0 0 0 4px rgba(232,225,207,.18)}
 .pv-vol::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ivory);border:0}
 @media (hover:none){ .pv-vol{display:none} }
-@media (max-width:760px){ .pv-ui{padding-top:36px;gap:4px} .pv-btn{width:32px;height:32px} .pv-time{font-size:12px} .pv-big{transform:scale(.6) rotate(-25deg)} .slide-vid.paused .pv-big{transform:scale(.8)} }
+@media (max-width:760px){ .pv-ui{padding-top:36px;gap:4px} .pv-btn{width:32px;height:32px} .pv-time{font-size:12px} .pv-big{width:62px;height:62px;margin:-31px 0 0 -31px} }
 
 /* tile grows into the player */
 .morph-ghost{position:fixed;z-index:101;margin:0 !important;overflow:hidden;pointer-events:none;transform:none !important;aspect-ratio:auto !important;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);will-change:top,left,width,height}
@@ -859,13 +876,13 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     </ul>
     <a class="partner" href="https://see-enso.com" target="_blank" rel="noopener" aria-label="SEE ENSO, digital agency">
       <span class="k">тур разом з агенцією</span>
-      <span class="see" aria-hidden="true"></span>
+      <span class="glow-box" aria-hidden="true"><span class="halo" aria-hidden="true"><span class="see"></span></span><span class="halo tight" aria-hidden="true"><span class="see"></span></span><span class="see"></span></span>
     </a>
 
     <div class="lockup">
-      <a class="glow" href="#top" aria-label="headache production, на початок"><span class="mark"></span></a>
+      <a class="glow" href="#top" aria-label="headache production, на початок"><span class="halo" aria-hidden="true"><span class="mark"></span></span><span class="halo tight" aria-hidden="true"><span class="mark"></span></span><span class="mark"></span></a>
       <span class="times" aria-hidden="true">×</span>
-      <a class="glow" href="https://see-enso.com" target="_blank" rel="noopener" aria-label="SEE ENSO, digital agency"><span class="see"></span></a>
+      <a class="glow" href="https://see-enso.com" target="_blank" rel="noopener" aria-label="SEE ENSO, digital agency"><span class="halo" aria-hidden="true"><span class="see"></span></span><span class="halo tight" aria-hidden="true"><span class="see"></span></span><span class="see"></span></a>
     </div>
     <footer class="foot">
       <span>© 2026 headache production</span>
@@ -1206,7 +1223,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     }
     if (it.vid){
       if (it.sound) return `<div class="slide slide-vid has-ui paused" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" loop playsinline preload="metadata"></video>`
-        + `<button class="pv-big" type="button" data-pv="play" aria-label="Дивитися"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></button>`
+        + `<button class="pv-big" type="button" data-pv="play" aria-label="Дивитися"><span class="play"></span></button>`
         + `<div class="pv-ui"><div class="pv-bar" data-pv="seek" role="slider" aria-label="Перемотка" tabindex="-1"><span><i></i></span></div>`
         + `<div class="pv-row"><button class="pv-btn pv-play" type="button" data-pv="play" aria-label="Відтворити або пауза"><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13.2 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx=".6"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6"/></svg></button>`
         + `<span class="pv-time">0:00 <b>/ 0:00</b></span>`
@@ -1307,6 +1324,33 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     bar.addEventListener('pointermove', e => { if (bar.classList.contains('drag')) seekTo(e.clientX); });
     ['pointerup','pointercancel'].forEach(t => bar.addEventListener(t, () => bar.classList.remove('drag')));
     sync(); tick();
+  }
+
+  /* ---------- desktop: round play badge follows the cursor over project tiles ---------- */
+  if (fine){
+    const cg = document.createElement('div'); cg.className = 'cur-go'; cg.setAttribute('aria-hidden', 'true');
+    cg.innerHTML = '<div class="cur-in"><span class="play"></span><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></div>';
+    document.body.appendChild(cg);
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, act = false;
+    const loop = () => {
+      cx += (tx - cx) * 0.24; cy += (ty - cy) * 0.24;
+      cg.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+      raf = (act || Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5) ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    document.querySelectorAll('.proj').forEach(p => {
+      const arr = !!p.querySelector('.go-arrow'), dark = p.classList.contains('proj-honda');
+      p.addEventListener('pointerenter', e => {
+        if (e.pointerType !== 'mouse') return;
+        tx = e.clientX; ty = e.clientY; if (!act){ cx = tx; cy = ty; }
+        act = true; cg.classList.toggle('arr', arr); cg.classList.toggle('dark', dark); cg.classList.add('on'); kick();
+      });
+      p.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; kick(); });
+      p.addEventListener('pointerdown', () => cg.classList.add('down'));
+      p.addEventListener('pointerup', () => cg.classList.remove('down'));
+      p.addEventListener('pointerleave', () => { act = false; cg.classList.remove('on', 'down'); });
+      p.addEventListener('click', () => { act = false; cg.classList.remove('on', 'down'); });
+    });
   }
 
   /* the clicked tile's picture grows into the player, and shrinks back on close */
