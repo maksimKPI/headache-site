@@ -535,6 +535,37 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .proj-honda .proj-tag{background:rgba(0,0,0,.82)}
 .proj[data-open="foxtrot"] .proj-img img{object-position:30% 50%}
 
+/* our own player controls for local videos (no browser default UI) */
+.pv-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;gap:8px;padding:48px clamp(12px,1.6vw,20px) clamp(10px,1.4vw,16px);
+  background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,.28) 55%,transparent);transition:opacity .35s var(--ease)}
+.slide-vid.playing.idle .pv-ui{opacity:0;pointer-events:none}
+.slide-vid.playing.idle{cursor:none}
+.pv-row{display:flex;align-items:center;gap:8px}
+.pv-btn{appearance:none;cursor:pointer;flex:none;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border-radius:999px;
+  color:var(--ivory);background:rgba(0,0,0,.25);border:1px solid color-mix(in srgb,var(--ivory) 45%,transparent);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.pv-btn:hover,.pv-btn:focus-visible{background:var(--ivory);color:var(--black)}
+.pv-btn:active{transform:scale(.92)}
+.pv-btn svg{width:14px;height:14px;display:block}
+.pv-play{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.pv-time{margin:0 auto 0 6px;font-size:13px;font-weight:500;font-stretch:112%;color:var(--ivory);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pv-time b{font-weight:500;color:color-mix(in srgb,var(--ivory) 55%,transparent)}
+.pv-bar{position:relative;height:16px;cursor:pointer;display:flex;align-items:center;touch-action:none}
+.pv-bar span{position:relative;display:block;width:100%;height:2px;border-radius:2px;background:rgba(232,225,207,.26);transition:height .2s var(--ease)}
+.pv-bar:hover span,.pv-bar.drag span{height:4px}
+.pv-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:var(--ivory)}
+.pv-bar i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 4px rgba(232,225,207,.18);transform:translateY(-50%) scale(0);transition:transform .2s var(--ease)}
+.pv-bar:hover i::after,.pv-bar.drag i::after{transform:translateY(-50%) scale(1)}
+.pv-big{appearance:none;border:0;position:absolute;left:50%;top:50%;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;border-radius:999px;
+  background:var(--ivory);color:var(--black);font-size:15px;font-weight:500;font-stretch:112%;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.7);
+  transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .35s var(--ease)}
+.pv-big .play{border-left-color:currentColor}
+.slide-vid.paused .pv-big{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.slide-vid .i-pause,.slide-vid.playing .i-play,.slide-vid .i-mut,.slide-vid.muted .i-snd{display:none}
+.slide-vid.playing .i-pause,.slide-vid.muted .i-mut{display:block}
+.slide-vid:fullscreen{background:#000}
+@media (max-width:760px){ .pv-ui{padding-top:36px;gap:4px} .pv-btn{width:32px;height:32px} .pv-time{font-size:12px} .pv-big{font-size:14px;padding:10px 16px 10px 13px} }
+
 /* tile grows into the player */
 .morph-ghost{position:fixed;z-index:101;margin:0 !important;overflow:hidden;pointer-events:none;transform:none !important;aspect-ratio:auto !important;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);will-change:top,left,width,height}
 .morph-ghost img{position:absolute !important;inset:0;width:100% !important;height:100% !important;object-fit:cover;transform:none !important}
@@ -1142,7 +1173,14 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       return `<div class="slide slide-pic" data-i="${i}"><img src="${it.img}" alt="" draggable="false"></div>`;
     }
     if (it.vid){
-      return `<div class="slide slide-vid" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}"${it.sound ? ' controls data-sound' : ' muted'} loop playsinline preload="metadata"></video></div>`;
+      if (it.sound) return `<div class="slide slide-vid has-ui paused" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" loop playsinline preload="metadata"></video>`
+        + `<button class="pv-big" type="button" data-pv="play"><span class="play" aria-hidden="true"></span>дивитися</button>`
+        + `<div class="pv-ui"><div class="pv-bar" data-pv="seek" role="slider" aria-label="Перемотка" tabindex="-1"><span><i></i></span></div>`
+        + `<div class="pv-row"><button class="pv-btn pv-play" type="button" data-pv="play" aria-label="Відтворити або пауза"><svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8L13.2 8z"/></svg><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx=".6"/><rect x="9.5" y="2.5" width="3" height="11" rx=".6"/></svg></button>`
+        + `<span class="pv-time">0:00 <b>/ 0:00</b></span>`
+        + `<button class="pv-btn" type="button" data-pv="mute" aria-label="Звук"><svg class="i-snd" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h2.6L8.6 3v10L5.1 10H2.5z" fill="currentColor" stroke="none"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.8a6 6 0 0 1 0 8.4"/></svg><svg class="i-mut" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 6h2.6L8.6 3v10L5.1 10H2.5z" fill="currentColor" stroke="none"/><path d="M11 6l3.5 4M14.5 6L11 10"/></svg></button>`
+        + `<button class="pv-btn" type="button" data-pv="fs" aria-label="На весь екран"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button></div></div></div>`;
+      return `<div class="slide slide-vid" data-i="${i}"><img class="vid-bg" src="${it.img}" alt="" draggable="false"><video src="${it.vid}" poster="${it.img}" muted loop playsinline preload="metadata"></video></div>`;
     }
     if (it.ig){
       if (it.img) return `<div class="slide slide-ig" data-i="${i}"><img src="${it.img}" alt="" draggable="false"><a class="go" href="${it.url}" target="_blank" rel="noopener"><span><span class="play"></span>дивитися в Instagram</span></a></div>`;
@@ -1193,6 +1231,43 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     slide.appendChild(f);
   }
 
+  /* ---------- own controls for local videos ---------- */
+  const fmtT = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
+  function initPV(sl){
+    const v = sl.querySelector('video'), bar = sl.querySelector('.pv-bar'), fill = bar.querySelector('i'), time = sl.querySelector('.pv-time');
+    let idleT = 0, downX = 0, downY = 0;
+    const sync = () => { sl.classList.toggle('playing', !v.paused); sl.classList.toggle('paused', v.paused); sl.classList.toggle('muted', v.muted); };
+    const tick = () => { const d = v.duration || 0; fill.style.width = d ? `${(v.currentTime / d) * 100}%` : '0'; time.innerHTML = `${fmtT(v.currentTime)} <b>/ ${fmtT(d)}</b>`; };
+    const poke = () => { sl.classList.remove('idle'); clearTimeout(idleT); if (!v.paused) idleT = setTimeout(() => sl.classList.add('idle'), 2200); };
+    ['play','pause','volumechange'].forEach(t => v.addEventListener(t, () => { sync(); poke(); }));
+    ['timeupdate','loadedmetadata','seeked','durationchange'].forEach(t => v.addEventListener(t, tick));
+    sl.addEventListener('pointermove', poke);
+    sl.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; });
+    sl.addEventListener('click', e => {
+      const b = e.target.closest('[data-pv]');
+      if (b){
+        const a = b.dataset.pv;
+        if (a === 'play') v.paused ? v.play().catch(() => {}) : v.pause();
+        else if (a === 'mute'){ v.muted = !v.muted; if (!v.muted && !v.volume) v.volume = 1; }
+        else if (a === 'fs'){
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+          else if (sl.requestFullscreen) sl.requestFullscreen().catch(() => {});
+          else if (sl.webkitRequestFullscreen) sl.webkitRequestFullscreen();
+          else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        }
+        poke(); return;
+      }
+      if (e.target.closest('.pv-ui') || Math.hypot(e.clientX - downX, e.clientY - downY) > 8) return;   // a swipe is not a tap
+      if (!fine && sl.classList.contains('idle')) { poke(); return; }                                   // first tap on a phone shows the controls
+      v.paused ? v.play().catch(() => {}) : v.pause();
+    });
+    const seekTo = x => { const r = bar.getBoundingClientRect(), p = Math.min(1, Math.max(0, (x - r.left) / r.width)); if (v.duration){ v.currentTime = p * v.duration; tick(); } };
+    bar.addEventListener('pointerdown', e => { e.stopPropagation(); bar.classList.add('drag'); try { bar.setPointerCapture(e.pointerId); } catch {} seekTo(e.clientX); });
+    bar.addEventListener('pointermove', e => { if (bar.classList.contains('drag')) seekTo(e.clientX); });
+    ['pointerup','pointercancel'].forEach(t => bar.addEventListener(t, () => bar.classList.remove('drag')));
+    sync(); tick();
+  }
+
   /* the clicked tile's picture grows into the player, and shrinks back on close */
   let morphFrom = null, morphBusy = false;
   const MORPH_MS = 560, MORPH_EASE = 'cubic-bezier(.2,.75,.15,1)';
@@ -1240,6 +1315,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     track.innerHTML = items.map(slideHTML).join('');
     track.querySelectorAll('img[data-fallback]').forEach(img => img.addEventListener('load', () => { if (img.naturalWidth <= 120) img.src = img.dataset.fallback; }, { once: true }));
     track.querySelectorAll('[data-grain]').forEach(c => addGrain(c).start());
+    track.querySelectorAll('.slide-vid.has-ui').forEach(initPV);
     thumbs.hidden = items.length < 2;
     thumbs.innerHTML = items.length < 2 ? '' : items.map((it, i) => `<button class="thumb" type="button" role="tab" data-to="${i}" aria-label="${it.city}"><img src="${it.sm || it.img}" alt="" loading="lazy"></button>`).join('');
     modal.removeAttribute('inert'); modal.setAttribute('aria-hidden', 'false'); modal.classList.add('open');
@@ -1270,6 +1346,10 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
     if (e.key === 'Escape') closePlayer();
+    else if (e.key === ' ' || e.key === 'k'){
+      const v = track.querySelector(`.slide-vid.has-ui[data-i="${idx}"] video`);
+      if (v){ e.preventDefault(); v.paused ? v.play().catch(() => {}) : v.pause(); }
+    }
     else if (e.key === 'ArrowLeft' && items.length > 1) go(idx - 1);
     else if (e.key === 'ArrowRight' && items.length > 1) go(idx + 1);
   });
@@ -1277,7 +1357,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   /* swipe between videos */
   let sx = 0, sy = 0, sdx = 0, swiping = false, locked = null;
   stage.addEventListener('pointerdown', e => {
-    if (items.length < 2 || e.target.closest('iframe,video[controls]')) return;
+    if (items.length < 2 || e.target.closest('iframe,.pv-ui,.pv-big')) return;
     swiping = true; locked = null; sx = e.clientX; sy = e.clientY; sdx = 0;
   });
   stage.addEventListener('pointermove', e => {
@@ -1320,7 +1400,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     const paint = () => { tkTrack.style.transform = `translate3d(${x}px,0,0)`; };
     const measure = () => {
       const old = S; S = tkSet.offsetWidth; if (!S) return;
-      base = -(S / 60) * SPEED;                            // one full loop a minute
+      base = -(S / 42) * SPEED;                            // one full loop in 42 s
       if (!old) x = -(S - Math.min(innerWidth * 0.16, 220));   // Max Barskih starts already in view
       wrap(); paint();
     };
