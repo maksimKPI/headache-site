@@ -502,20 +502,23 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .ig-poster .pp-sub{font-size:clamp(11px,1.2vw,15px)}
 .slide-ig .go,.has-title .go{place-items:end center;padding-bottom:8%;background:none}
 
-/* ---------- name ticker ---------- */
+/* ---------- name ticker: logos running along the bottom of the hero ---------- */
+.hero{--u:clamp(17px,1.7vw,27px);--tkp:clamp(12px,1.25vw,18px)}
 .ticker{
-  position:relative;overflow:hidden;background:var(--black);color:var(--ivory);
-  border-top:1px solid var(--graphite);padding:clamp(16px,1.8vw,26px) 0;
+  position:absolute;z-index:4;left:0;right:0;bottom:0;overflow:hidden;
+  padding:var(--tkp) 0;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);
+  border-top:1px solid rgba(232,225,207,.12);
   -webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
+  opacity:0;transition:opacity 1s .7s var(--ease);
 }
-.ticker-track{display:flex;width:max-content;animation:tick 46s linear infinite}
+.hero.media-on .ticker{opacity:1}
+.ticker-track{display:flex;width:max-content;animation:tick 52s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-track span{
-  display:inline-flex;align-items:center;gap:clamp(20px,2.6vw,40px);padding-right:clamp(20px,2.6vw,40px);
-  font-size:clamp(22px,2.8vw,42px);font-weight:600;font-stretch:140%;letter-spacing:.01em;line-height:1;text-transform:uppercase;white-space:nowrap;
-}
-.ticker-track span::after{content:"";flex:none;width:.24em;height:.24em;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.7)}
-.ticker-track span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ivory)}
+.tk-set{display:flex;align-items:center}
+.tk-set span{display:inline-flex;align-items:center;gap:clamp(22px,2.8vw,44px);padding-right:clamp(22px,2.8vw,44px);height:calc(var(--u) * 1.55)}
+.tk-set img{display:block;height:calc(var(--u) * var(--k));width:auto;user-select:none;-webkit-user-drag:none;opacity:.94}
+.tk-set span::after{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.7)}
+.hero-foot{bottom:calc(var(--u) * 1.55 + var(--tkp) * 2 + clamp(14px,2vw,26px))}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* honda tile: two logos on white */
@@ -657,11 +660,10 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <p class="hero-role"><span>camera operator, vhs &amp; reels</span><span>Київ, Україна</span></p>
       <button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button>
     </div>
+    <div class="ticker" role="region" aria-label="З ким працював">
+      <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:0.82" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:0.82" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
+    </div>
   </section>
-
-  <div class="ticker" role="region" aria-label="З ким працював">
-    <div class="ticker-track"><div style="display:flex"><span>Max Barskih</span><span>Tina Karol</span><span>Pepsi</span><span>Київстар ТБ</span><span>S.V.E.T. Festival</span><span>ZYN</span><span>Фокстрот</span><span>Andy Maxwell</span><span>UKRFEST</span><span>SEE ENSO</span></div><div style="display:flex" aria-hidden="true"><span>Max Barskih</span><span>Tina Karol</span><span>Pepsi</span><span>Київстар ТБ</span><span>S.V.E.T. Festival</span><span>ZYN</span><span>Фокстрот</span><span>Andy Maxwell</span><span>UKRFEST</span><span>SEE ENSO</span></div></div>
-  </div>
 
   <section class="vhs" id="vhs" data-tone="light">
     <div class="sec-head">
@@ -697,7 +699,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
         <span class="proj-meta">Концерт, оператор</span>
       </button>
       <button class="proj proj-honda t2" type="button" data-open="honda">
-        <span class="proj-img"><span class="hl"><img src="media/logo-honda-auto.png" alt="Honda" loading="lazy"><i aria-hidden="true"></i><img src="media/logo-honda-moto.png" alt="Honda motorcycles" loading="lazy"></span><span class="proj-tag">7 відео</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
+        <span class="proj-img"><span class="hl"><img src="media/logo-honda-auto.png" alt="Honda" loading="lazy"><i aria-hidden="true"></i><img src="media/logo-honda-moto.png" alt="Honda motorcycles" loading="lazy"></span><span class="proj-tag">6 відео</span><span class="proj-go"><span class="play" aria-hidden="true"></span>дивитися</span></span>
         <span class="proj-name">Honda</span>
         <span class="proj-meta">CR-V і CBR650R, рілси: зйомка й монтаж</span>
       </button>
@@ -849,10 +851,9 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       { vid:'media/foxtrot-bts.mp4', img:'media/foxtrot-bts.jpg', city:'Фокстрот', venue:'бекстейдж', date:'', desc:'Я на стабілізаторі на знімальному майданчику.' }
     ] },
     honda: { items: [
-      { vid:'media/honda-cbr650r.mp4', img:'media/honda-poster.jpg', sound:true, city:'Honda CBR650R', venue:'рілс-огляд у шоурумі', date:'2026', desc:'Знімав з рук і зібрав усе сам: стабілізація, трекінг фар зі світловими променями, кольорокорекція, шумодав і монтаж у ритм треку.' },
-      { vid:'media/honda-cbr650r-clean.mp4', img:'media/honda-clean-poster.jpg', sound:true, city:'Honda CBR650R', venue:'версія без ефекту фар', date:'2026', desc:'Та сама зйомка й монтаж, але без доданого світла фар.' },
-      { vid:'media/honda-cbr650r-gopro.mp4', img:'media/honda-cbr650r-gopro.jpg', sound:true, city:'Honda CBR650R', venue:'рілс, зйомка на GoPro', date:'2026', desc:'Динамічні проходки навколо мотоцикла на ширококутну камеру.' },
       { vid:'media/honda-cbr650r-short.mp4', img:'media/honda-cbr650r-short.jpg', sound:true, city:'Honda CBR650R', venue:'короткий рілс', date:'2026', desc:'Коротка версія на 13 секунд: деталі мотоцикла в ритм музики.' },
+      { vid:'media/honda-cbr650r.mp4', img:'media/honda-poster.jpg', sound:true, city:'Honda CBR650R', venue:'рілс-огляд у шоурумі', date:'2026', desc:'Знімав з рук і зібрав усе сам: стабілізація, трекінг фар зі світловими променями, кольорокорекція, шумодав і монтаж у ритм треку.' },
+      { vid:'media/honda-cbr650r-gopro.mp4', img:'media/honda-cbr650r-gopro.jpg', sound:true, city:'Honda CBR650R', venue:'рілс, зйомка на GoPro', date:'2026', desc:'Динамічні проходки навколо мотоцикла на ширококутну камеру.' },
       { vid:'media/honda-crv.mp4', img:'media/honda-crv.jpg', sound:true, city:'Honda CR-V', venue:'рілс у шоурумі', date:'2026', desc:'Екстер\'єр і салон кросовера: решітка, диски, сидіння, панорамний дах.' },
       { vid:'media/honda-crv-gopro.mp4', img:'media/honda-crv-gopro.jpg', sound:true, city:'Honda CR-V', venue:'рілс, зйомка на GoPro', date:'2026', desc:'Проходка навколо авто на ширококутну камеру, багажник і салон.' },
       { vid:'media/honda-crv-review.mp4', img:'media/honda-crv-review.jpg', sound:true, city:'Honda CR-V', venue:'відеоогляд', date:'2026', desc:'Довший огляд на 43 секунди: авто ззовні й усередині, без тексту на екрані.' }
