@@ -512,14 +512,15 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   opacity:0;transition:opacity 1s .7s var(--ease);
 }
 .hero.media-on .ticker{opacity:1}
-.ticker-track{display:flex;width:max-content;animation:tick 52s linear infinite}
-.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ticker.grabbing{cursor:grabbing}
+.ticker-track{display:flex;width:max-content;will-change:transform}
 .tk-set{display:flex;align-items:center}
 .tk-set span{display:inline-flex;align-items:center;gap:clamp(22px,2.8vw,44px);padding-right:clamp(22px,2.8vw,44px);height:calc(var(--u) * 1.55)}
 .tk-set img{display:block;height:calc(var(--u) * var(--k));width:auto;user-select:none;-webkit-user-drag:none;opacity:.94}
 .tk-set span::after{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.7)}
 .hero-foot{bottom:calc(var(--u) * 1.55 + var(--tkp) * 2 + clamp(14px,2vw,26px))}
-@keyframes tick{to{transform:translateX(-50%)}}
+
 
 /* honda tile: two logos on white */
 .proj-honda .proj-img{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fleece) 70%,transparent)}
@@ -533,6 +534,19 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .proj-honda:hover .proj-img img{filter:none}
 .proj-honda .proj-tag{background:rgba(0,0,0,.82)}
 .proj[data-open="foxtrot"] .proj-img img{object-position:30% 50%}
+
+/* tile grows into the player */
+.morph-ghost{position:fixed;z-index:101;margin:0 !important;overflow:hidden;pointer-events:none;transform:none !important;aspect-ratio:auto !important;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);will-change:top,left,width,height}
+.morph-ghost img{position:absolute !important;inset:0;width:100% !important;height:100% !important;object-fit:cover;transform:none !important}
+.morph-ghost .hl img{position:static !important;width:auto !important;height:auto !important;object-fit:contain}
+.modal.morphing .stage{visibility:hidden;transform:none;transition:none}
+.morph-src{visibility:hidden}
+
+/* "copied" toast */
+.toast{position:fixed;z-index:120;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--ivory);color:var(--black);font-size:14px;font-weight:500;font-stretch:112%;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transition:opacity .3s var(--ease),transform .45s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* reveal on scroll (only when JS adds .rv) */
 .rv .proj,.rv .tt,.rv .card,.rv .services > div,.rv .links li{
@@ -1106,7 +1120,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   });
   rail.addEventListener('click', e => {
     if (dragged){ e.preventDefault(); return; }
-    const card = e.target.closest('.card'); if (card) openPlayer('tour', Number(card.dataset.index));
+    const card = e.target.closest('.card'); if (card) openPlayer('tour', Number(card.dataset.index), card);
   });
 
   /* ---------- player ---------- */
@@ -1179,8 +1193,48 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     slide.appendChild(f);
   }
 
-  function openPlayer(set, start){
-    const cfg = SETS[set]; if (!cfg) return;
+  /* the clicked tile's picture grows into the player, and shrinks back on close */
+  let morphFrom = null, morphBusy = false;
+  const MORPH_MS = 560, MORPH_EASE = 'cubic-bezier(.2,.75,.15,1)';
+  const srcBox = el => el && el.querySelector('.proj-img, .card-img');
+  const inView = r => r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  function ghostOf(box, r){
+    const g = box.cloneNode(true);
+    g.querySelectorAll('.proj-tag,.proj-go,.card-play,video,canvas').forEach(n => n.remove());
+    g.classList.remove('morph-src'); g.classList.add('morph-ghost');
+    const rad = getComputedStyle(box).borderRadius;
+    Object.assign(g.style, { top:`${r.top}px`, left:`${r.left}px`, width:`${r.width}px`, height:`${r.height}px`, borderRadius:rad });
+    document.body.appendChild(g); return g;
+  }
+  const rectKF = r => ({ top:`${r.top}px`, left:`${r.left}px`, width:`${r.width}px`, height:`${r.height}px` });
+  function morphOpen(el){
+    const box = srcBox(el); if (!box || reduce) return;
+    const from = box.getBoundingClientRect(); if (!inView(from)) return;
+    morphFrom = el; morphBusy = true;
+    modal.classList.add('morphing');
+    const to = stage.getBoundingClientRect();
+    const g = ghostOf(box, from);
+    box.classList.add('morph-src');
+    const a = g.animate([rectKF(from), Object.assign(rectKF(to), { borderRadius:'6px' })], { duration:MORPH_MS, easing:MORPH_EASE, fill:'forwards' });
+    a.onfinish = () => {
+      modal.classList.remove('morphing');
+      g.animate([{ opacity:1 }, { opacity:0 }], { duration:260, easing:'ease-out', fill:'forwards' }).onfinish = () => { g.remove(); morphBusy = false; };
+    };
+  }
+  function morphClose(){
+    const el = morphFrom; morphFrom = null;
+    const box = srcBox(el); if (!box || reduce) { if (box) box.classList.remove('morph-src'); return; }
+    const to = box.getBoundingClientRect();
+    if (!inView(to)) { box.classList.remove('morph-src'); return; }
+    const from = stage.getBoundingClientRect();
+    const g = ghostOf(box, from); g.style.borderRadius = '6px';
+    modal.classList.add('morphing');
+    g.animate([rectKF(from), Object.assign(rectKF(to), { borderRadius:getComputedStyle(box).borderRadius })], { duration:MORPH_MS - 60, easing:MORPH_EASE, fill:'forwards' })
+      .onfinish = () => { box.classList.remove('morph-src'); g.remove(); modal.classList.remove('morphing'); };
+  }
+
+  function openPlayer(set, start, fromEl){
+    const cfg = SETS[set]; if (!cfg || morphBusy) return;
     items = cfg.items; lastFocus = document.activeElement;
     modal.classList.toggle('single', items.length < 2);
     track.innerHTML = items.map(slideHTML).join('');
@@ -1191,10 +1245,13 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     modal.removeAttribute('inert'); modal.setAttribute('aria-hidden', 'false'); modal.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     go(start || 0, true);
+    if (fromEl) morphOpen(fromEl);
     setTimeout(() => btnClose.focus({ preventScroll: true, focusVisible: false }), 60);
   }
 
   function closePlayer(){
+    if (!modal.classList.contains('open')) return;
+    if (morphFrom) morphClose();
     stopVideos();
     modal.classList.remove('open'); modal.setAttribute('inert', ''); modal.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
@@ -1203,7 +1260,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openPlayer(b.dataset.open, 0)));
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openPlayer(b.dataset.open, 0, b.classList.contains('proj') ? b : null)));
   btnClose.addEventListener('click', closePlayer);
   btnPrev.addEventListener('click', () => go(idx - 1));
   btnNext.addEventListener('click', () => go(idx + 1));
@@ -1240,6 +1297,84 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   stage.addEventListener('pointerup', endSwipe);
   stage.addEventListener('pointercancel', endSwipe);
   stage.addEventListener('pointerleave', endSwipe);
+
+  /* ---------- email: copy on click instead of opening a mail app ---------- */
+  const toast = document.createElement('div'); toast.className = 'toast'; toast.setAttribute('role', 'status'); toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  let toastT = 0;
+  const showToast = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('show'), 2200); };
+  document.querySelectorAll('a[href^="mailto:"]').forEach(a => a.addEventListener('click', e => {
+    const mail = a.getAttribute('href').slice(7).split('?')[0];
+    if (!navigator.clipboard || !window.isSecureContext) return;               // no clipboard: let mailto work
+    e.preventDefault();
+    navigator.clipboard.writeText(mail).then(() => showToast(`${mail} скопійовано ✓`), () => { location.href = a.href; });
+  }));
+
+  /* ---------- ticker: runs by itself, can be grabbed and flung with a mouse or finger, then carries on ---------- */
+  const tkBox = document.querySelector('.ticker'), tkTrack = tkBox && tkBox.querySelector('.ticker-track'), tkSet = tkTrack && tkTrack.querySelector('.tk-set');
+  if (tkBox && tkSet){
+    const SPEED = reduce ? 0 : 1;                          // auto-run multiplier
+    let S = 0, x = 0, v = 0, base = 0, running = false, started = false, visible = true;
+    let drag = null, last = 0;
+    const wrap = () => { if (!S) return; while (x <= -S) x += S; while (x > 0) x -= S; };
+    const paint = () => { tkTrack.style.transform = `translate3d(${x}px,0,0)`; };
+    const measure = () => {
+      const old = S; S = tkSet.offsetWidth; if (!S) return;
+      base = -(S / 60) * SPEED;                            // one full loop a minute
+      if (!old) x = -(S - Math.min(innerWidth * 0.16, 220));   // Max Barskih starts already in view
+      wrap(); paint();
+    };
+    const frame = t => {
+      const dt = Math.min((t - last) / 1000, 0.1); last = t;
+      if (!drag && started){
+        v += (base - v) * (1 - Math.exp(-dt * 2.2));       // a fling slows back down to the normal pace
+        x += v * dt; wrap(); paint();
+      }
+      if (running) requestAnimationFrame(frame);
+    };
+    const run = on => {
+      const want = on && visible && hero.classList.contains('media-on');
+      if (want && !running){ running = true; last = performance.now(); requestAnimationFrame(frame); }
+      else if (!want) running = false;
+    };
+    Promise.all([...tkSet.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => {
+      measure(); v = base;
+      setTimeout(() => { started = true; run(true); }, 1300);   // let the logos fade in before they move
+    });
+    addEventListener('resize', measure);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(true); }).observe(tkBox);
+    new MutationObserver(() => run(true)).observe(hero, { attributes:true, attributeFilter:['class'] });
+
+    tkBox.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || !S) return;
+      drag = { id:e.pointerId, x0:e.clientX, xs:x, lx:e.clientX, lt:performance.now(), vx:0, moved:false };
+      v = 0;
+    });
+    tkBox.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0;
+      if (!drag.moved){
+        if (Math.abs(dx) < 5) return;
+        drag.moved = true; tkBox.classList.add('grabbing');
+        try { tkBox.setPointerCapture(e.pointerId); } catch {}
+      }
+      const now = performance.now(), dtm = Math.max(now - drag.lt, 1);
+      drag.vx = drag.vx * 0.6 + ((e.clientX - drag.lx) / dtm * 1000) * 0.4;   // smoothed finger speed, px/s
+      drag.lx = e.clientX; drag.lt = now;
+      x = drag.xs + dx; wrap(); paint();
+      if (e.cancelable) e.preventDefault();
+    });
+    const release = e => {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      if (drag.moved){
+        const idle = performance.now() - drag.lt;
+        v = idle > 90 ? base : Math.max(-4000, Math.min(4000, drag.vx));       // fling, or just carry on
+        if (!started){ started = true; run(true); }
+      } else v = base;
+      tkBox.classList.remove('grabbing'); drag = null;
+    };
+    ['pointerup','pointercancel','lostpointercapture'].forEach(t => tkBox.addEventListener(t, release));
+  }
 
   /* ---------- reveal on scroll ---------- */
   if (!reduce && 'IntersectionObserver' in window){
