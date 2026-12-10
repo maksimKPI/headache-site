@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>headache production — оператор, Київ</title>
-<meta name="description" content="Оператор і монтажер з Києва. Концерти й тури, реклама, рілси та зйомка на VHS: Макс Барських «Сьогодні має сенс», Тіна Кароль, Pepsi.">
+<title>Максим Сіроштан · відеооператор і контент-кріейтор, Київ</title>
+<meta name="description" content="Відеооператор, монтажер і контент-кріейтор з Києва. Рілси й TikTok, продуктові відео, реклама, концерти й прямі ефіри: Макс Барських, Київстар ТБ, Фокстрот, Honda.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://headache.kyiv.ua/">
 <meta property="og:title" content="headache production">
-<meta property="og:description" content="Оператор і монтажер з Києва. Концерти й тури, реклама, рілси та зйомка на VHS: Макс Барських «Сьогодні має сенс», Тіна Кароль, Pepsi.">
+<meta property="og:description" content="Відеооператор, монтажер і контент-кріейтор з Києва. Рілси й TikTok, продуктові відео, реклама, концерти й прямі ефіри: Макс Барських, Київстар ТБ, Фокстрот, Honda.">
 <meta property="og:image" content="https://headache.kyiv.ua/media/tour-01-kyiv.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -130,8 +130,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 }
 .pill:hover{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
 .hero-cta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
-.pill-solid{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
-.pill-solid:hover{background:rgba(0,0,0,.25);color:var(--ivory);border-color:color-mix(in srgb,var(--ivory) 45%,transparent)}
 .play{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 
 /* small viewfinder bits */
@@ -422,8 +420,11 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .about-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start}
 .about h2{font-size:clamp(38px,5.4vw,82px)}
 .about-text p{margin:0 0 1em;max-width:32em;font-size:clamp(17px,1.35vw,19px)}
-.about-text p:last-child{color:var(--stone);margin-bottom:0}
-.services{margin:clamp(64px,9vw,128px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px clamp(20px,3vw,40px)}
+.about-text p:last-of-type{color:var(--stone)}
+.about-gear{color:var(--black) !important}
+.about-gear b{display:block;margin-bottom:4px;font-size:13px;font-weight:600;font-stretch:112%;letter-spacing:.04em;text-transform:uppercase;color:var(--stone)}
+.about-cv{margin-top:8px}
+.services{margin:clamp(64px,9vw,128px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(20px,3vw,40px)}
 .services div{border-top:1px solid color-mix(in srgb,var(--black) 16%,transparent);padding-top:18px}
 .services dt{margin:0 0 10px;font-size:21px;font-weight:500;font-stretch:118%;letter-spacing:-.01em}
 .services dd{margin:0;color:var(--stone);font-size:15.5px;line-height:1.5;max-width:22em}
@@ -720,7 +721,6 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 }
 /* ---------- showreel: card above projects ---------- */
 .rec-dot{width:8px;height:8px;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.8);animation:blink 1.4s steps(1,end) infinite}
-.pill-dur{margin-left:2px;padding-left:10px;border-left:1px solid currentColor;opacity:.55;font-variant-numeric:tabular-nums}
 .reel-sec{background:var(--tee);color:var(--black);padding:clamp(40px,5vw,72px) var(--gutter) 0}
 .reel-sec + .work{padding-top:clamp(40px,5vw,72px)}
 .reel-card{appearance:none;position:relative;display:block;width:100%;max-width:1400px;margin:0 auto;padding:0;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--ivory);
@@ -739,6 +739,13 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 .reel-go .play{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
 .reel-go i{font-style:normal;opacity:.5;padding-left:12px;border-left:1px solid currentColor;font-variant-numeric:tabular-nums}
 .reel-card:hover .reel-go{transform:scale(1.05)}
+.reel-info{max-width:1400px;margin:clamp(20px,2.2vw,30px) auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap}
+.reel-info p{margin:0;max-width:40em;font-size:clamp(16px,1.35vw,20px);line-height:1.45;color:var(--stone)}
+.reel-info p b{color:var(--black);font-weight:600}
+.reel-btns{display:flex;flex-wrap:wrap;gap:10px}
+.reel-btns .pill-dark,.pill-line{font-size:15px;padding:12px 20px}
+.pill-line{display:inline-flex;align-items:center;text-decoration:none;border-radius:999px;border:1px solid color-mix(in srgb,var(--black) 35%,transparent);color:var(--black);font-weight:500;font-stretch:112%;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.pill-line:hover{background:var(--black);color:var(--ivory);border-color:var(--black)}
 .reel-bar{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:0;background:var(--ivory);opacity:.9}
 @media (max-width:760px){
   .reel-card{aspect-ratio:4/3}
@@ -777,8 +784,8 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     <canvas class="grain" data-grain aria-hidden="true"></canvas>
     <h1 class="hero-title"><span class="mark" aria-hidden="true"></span><span class="sr-only">headache production</span></h1>
     <div class="hero-foot">
-      <p class="hero-role"><span>camera operator &amp; editor</span><span>Київ, Україна</span></p>
-      <div class="hero-cta"><button class="pill pill-solid" type="button" data-open="reel"><span class="rec-dot" aria-hidden="true"></span>showreel 2026<span class="pill-dur">1:01</span></button><button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button></div>
+      <p class="hero-role"><span>Максим Сіроштан</span><span>camera operator &amp; content creator, Київ</span></p>
+      <div class="hero-cta"><button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button></div>
     </div>
     <div class="ticker" role="region" aria-label="З ким працював">
       <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
@@ -790,11 +797,19 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <video src="media/showreel-preview.mp4?v=2" poster="media/showreel-card.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
       <span class="proj-tag"><span class="rec-dot" aria-hidden="true"></span>нове</span>
       <span class="reel-foot">
-        <span class="reel-name"><small>концерти, кліпи, реклама, VHS</small><b>showreel 2026</b></span>
+        <span class="reel-name"><small>рілси, реклама, концерти, ефіри, VHS</small><b>showreel 2026</b></span>
         <span class="reel-go"><span class="play" aria-hidden="true"></span>дивитися зі звуком<i>1:01</i></span>
       </span>
       <span class="reel-bar" aria-hidden="true"></span>
     </button>
+    <div class="reel-info">
+      <p><b>Відеооператор і контент-кріейтор.</b> Знімаю і монтую від ідеї до готового відео: рілси й TikTok, продуктові та рекламні відео, концерти й прямі ефіри.</p>
+      <div class="reel-btns">
+        <a class="pill-dark" href="https://t.me/vhskyiv" target="_blank" rel="noopener">написати в Telegram</a>
+        <a class="pill-line" href="media/Maksym_Siroshtan_CV.pdf" target="_blank" rel="noopener">резюме PDF</a>
+        <a class="pill-line" href="tel:+380682099629">068 209 96 29</a>
+      </div>
+    </div>
   </section>
 
   <section class="work" id="work" data-tone="white">
@@ -810,40 +825,40 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
         <span class="proj-name">Max Barskih</span>
         <span class="proj-meta">Тур «Сьогодні має сенс», оператор</span>
       </button>
-      <button class="proj t1" type="button" data-open="tina">
-        <span class="proj-img"><img src="media/proj-tina.jpg" alt="" loading="lazy"><span class="proj-tag">приватний</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДЕТАЛІ • ДЕТАЛІ • </textPath></text></svg><span class="go-core"><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span></span>
-        <span class="proj-name">Tina Karol</span>
-        <span class="proj-meta">Концерт, оператор</span>
+      <button class="proj t1" type="button" data-open="kyivstar">
+        <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
+        <span class="proj-name">Київстар ТБ</span>
+        <span class="proj-meta">Трансляція з Острозького замку, оператор</span>
       </button>
       <button class="proj proj-honda t2" type="button" data-open="honda">
         <span class="proj-img"><span class="hl"><img src="media/logo-honda-auto.png" alt="Honda" loading="lazy"><i aria-hidden="true"></i><img src="media/logo-honda-moto.png" alt="Honda motorcycles" loading="lazy"></span><span class="proj-tag">6 відео</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Honda</span>
         <span class="proj-meta">CR-V і CBR650R, рілси: зйомка й монтаж</span>
       </button>
-      <button class="proj t2" type="button" data-open="pepsi">
-        <span class="proj-img"><img src="media/proj-pepsi.jpg" alt="" loading="lazy"><span class="ph-word"><span class="pp-word">Pepsi</span><span class="pp-sub">commercial</span></span><span class="proj-tag">у монтажі</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДЕТАЛІ • ДЕТАЛІ • </textPath></text></svg><span class="go-core"><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span></span>
-        <span class="proj-name">Pepsi</span>
-        <span class="proj-meta">Реклама, оператор</span>
-      </button>
       <button class="proj t2" type="button" data-open="foxtrot">
         <span class="proj-img"><img src="media/proj-foxtrot.jpg" alt="" loading="lazy"><span class="proj-tag">огляд</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Фокстрот</span>
         <span class="proj-meta">«Огляд на що ХОЧ!», асистент оператора</span>
+      </button>
+      <button class="proj t2" type="button" data-open="andy">
+        <span class="proj-img"><img src="media/proj-andy.jpg" alt="" loading="lazy"><span class="ph-shade"></span><span class="ph-name"><b>Andy Maxwell</b><small>без тебе не піду</small></span><span class="proj-tag">кліп</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
+        <span class="proj-name">Andy Maxwell</span>
+        <span class="proj-meta">Кліп, гафер</span>
       </button>
       <button class="proj t2" type="button" data-open="zyn">
         <span class="proj-img"><img src="media/proj-zyn.jpg" alt="" loading="lazy"><span class="proj-tag">vhs</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">ZYN</span>
         <span class="proj-meta">VHS-відео на Покоління фест, оператор</span>
       </button>
-      <button class="proj t3" type="button" data-open="kyivstar">
-        <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
-        <span class="proj-name">Київстар ТБ</span>
-        <span class="proj-meta">Трансляція з Острозького замку, оператор</span>
+      <button class="proj t3" type="button" data-open="pepsi">
+        <span class="proj-img"><img src="media/proj-pepsi.jpg" alt="" loading="lazy"><span class="ph-word"><span class="pp-word">Pepsi</span><span class="pp-sub">commercial</span></span><span class="proj-tag">у монтажі</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДЕТАЛІ • ДЕТАЛІ • </textPath></text></svg><span class="go-core"><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span></span>
+        <span class="proj-name">Pepsi</span>
+        <span class="proj-meta">Реклама, оператор</span>
       </button>
-      <button class="proj t3" type="button" data-open="andy">
-        <span class="proj-img"><img src="media/proj-andy.jpg" alt="" loading="lazy"><span class="ph-shade"></span><span class="ph-name"><b>Andy Maxwell</b><small>без тебе не піду</small></span><span class="proj-tag">кліп</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
-        <span class="proj-name">Andy Maxwell</span>
-        <span class="proj-meta">Кліп, гафер</span>
+      <button class="proj t3" type="button" data-open="tina">
+        <span class="proj-img"><img src="media/proj-tina.jpg" alt="" loading="lazy"><span class="proj-tag">приватний</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДЕТАЛІ • ДЕТАЛІ • </textPath></text></svg><span class="go-core"><svg class="go-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></span></span>
+        <span class="proj-name">Tina Karol</span>
+        <span class="proj-meta">Концерт, оператор</span>
       </button>
       <button class="proj t3" type="button" data-open="podcast">
         <span class="proj-img"><img src="media/proj-podcast.jpg" alt="" loading="lazy"><span class="proj-tag">подкаст</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
@@ -888,18 +903,21 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
 
   <section class="about" id="about" data-tone="white">
     <div class="about-top">
-      <h2>camera operator. vhs at heart.</h2>
+      <h2>camera operator &amp; content creator.</h2>
       <div class="about-text">
-        <p>Я оператор з Києва. Найбільше люблю знімати на VHS, а на великих проєктах працюю з тією технікою, яку потребує задача. У 2026-му проїхав з туром Макса Барських «Сьогодні має сенс» разом з агенцією SEE ENSO: Київ, Львів, Одеса, Франкфурт, Косино, Дніпро. Також був оператором прямої трансляції Київстар ТБ з Острозького замку, знімав DJ-сет на S.V.E.T. Festival, VHS-відео для ZYN, концерт Тіни Кароль, рекламу для Pepsi і працював гафером на кліпі Andy Maxwell. А ще сам знімаю й монтую рілси: як-от огляд Honda CBR650R у шоурумі, від зйомки до кольору й монтажу.</p>
+        <p>Я Максим Сіроштан, оператор і монтажер з Києва. Знімаю і монтую контент для брендів і соцмереж: рілси, продуктові й рекламні відео, концерти та прямі ефіри. А для своїх проєктів люблю VHS. У 2026-му проїхав з туром Макса Барських «Сьогодні має сенс» разом з агенцією SEE ENSO: Київ, Львів, Одеса, Франкфурт, Косино, Дніпро. Також був оператором прямої трансляції Київстар ТБ з Острозького замку, знімав DJ-сет на S.V.E.T. Festival, VHS-відео для ZYN, концерт Тіни Кароль, рекламу для Pepsi і працював гафером на кліпі Andy Maxwell. А ще сам знімаю й монтую рілси: як-от огляд Honda CBR650R у шоурумі, від зйомки до кольору й монтажу.</p>
+        <p class="about-gear"><b>Техніка</b>Blackmagic URSA (прямий ефір), Panasonic Lumix G80, GoPro Hero 12, DJI RS3 Mini, VHS-камери. Монтаж, колір і звук у DaVinci Resolve.</p>
         <p>headache production — це мій бренд, а не велика студія. Здебільшого я працюю оператором: сам або у складі команди проєкту. Зйомку, яку ми обговоримо, можу зробити від початку до кінця: ідея, світло, камера.</p>
+        <a class="pill-dark about-cv" href="media/Maksym_Siroshtan_CV.pdf" target="_blank" rel="noopener">завантажити резюме (PDF)</a>
       </div>
     </div>
     <dl class="services">
-      <div><dt>vhs</dt><dd>Зйомка на справжню VHS-камеру для вечірок, кліпів і соцмереж.</dd></div>
-      <div><dt>concerts</dt><dd>Зйомка біля сцени й на сцені, з рук або у складі мультикамерної команди.</dd></div>
-      <div><dt>tours</dt><dd>Виїзди з артистом: концерти, бекстейдж і влоги з дороги.</dd></div>
+      <div><dt>content &amp; smm</dt><dd>Контент для соцмереж під ключ: ідея, сценарій, зйомка, монтаж. Instagram, TikTok, YouTube, Telegram.</dd></div>
+      <div><dt>reels</dt><dd>Вертикальні ролики: зйомка, стабілізація, колір і монтаж у ритм музики.</dd></div>
+      <div><dt>product video</dt><dd>Продуктові й корпоративні відео: огляди техніки, товари, інтерв'ю зі спікерами.</dd></div>
+      <div><dt>concerts &amp; live</dt><dd>Концерти зі сцени, тури з артистом і мультикамерні прямі ефіри.</dd></div>
       <div><dt>clips &amp; ads</dt><dd>Оператор або гафер на кліпах і рекламних зйомках.</dd></div>
-      <div><dt>reels</dt><dd>Вертикальні ролики під ключ: зйомка, стабілізація, колір і монтаж у ритм музики.</dd></div>
+      <div><dt>vhs</dt><dd>Зйомка на справжню VHS-камеру для вечірок, кліпів і соцмереж.</dd></div>
     </dl>
   </section>
 
@@ -910,6 +928,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     <ul class="links">
       <li><a href="https://www.tiktok.com/@vhs.kyiv" target="_blank" rel="noopener"><span class="k">tiktok</span><span class="v">@vhs.kyiv</span></a></li>
       <li><a href="https://www.instagram.com/okayzex/" target="_blank" rel="noopener"><span class="k">instagram</span><span class="v">@okayzex</span></a></li>
+      <li><a href="media/Maksym_Siroshtan_CV.pdf" target="_blank" rel="noopener"><span class="k">резюме</span><span class="v">Maksym_Siroshtan_CV.pdf</span></a></li>
       <li><a href="mailto:headache.kyiv@gmail.com"><span class="k">email</span><span class="v">headache.kyiv@gmail.com</span></a></li>
     </ul>
     <a class="partner" href="https://see-enso.com" target="_blank" rel="noopener" aria-label="SEE ENSO, digital agency">
@@ -971,7 +990,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   ];
   const SETS = {
     tour:  { items: TOUR },
-    reel:  { items: [{ vid:'media/showreel.mp4', img:'media/showreel.jpg', sound:true, city:'Showreel 2026', venue:'headache production', date:'', desc:'Хвилина з моїх зйомок: тур MAX BARSKIH, кліп Andy Maxwell, Фокстрот, Honda, подкаст і VHS. Зйомка й монтаж: я.' }] },
+    reel:  { items: [{ vid:'media/showreel.mp4?v=6', img:'media/showreel.jpg', sound:true, city:'Showreel 2026', venue:'headache production', date:'', desc:'Хвилина з моїх зйомок: тур MAX BARSKIH, кліп Andy Maxwell, Фокстрот, Honda, подкаст і VHS.' }] },
     andy:  { items: [{ yt:'M1y8nE8hEPs', img:'media/andy-poster.jpg', nameOn:'Andy Maxwell', subOn:'без тебе не піду', city:'Andy Maxwell', venue:'music video, гафер', date:'', desc:'' }] },
     tina:  { items: [{ note:true, kicker:'приватний концерт', title:'tina karol', text:'Це був закритий приватний захід, тому відео з нього не публікується. Можу розповісти деталі особисто.', city:'Tina Karol', venue:'live concert, оператор', date:'', desc:'' }] },
     kyivstar: { items: [{ yt:'IsP114x8_EU', img:'media/kyivstar-poster.jpg', lowBtn:true, city:'Київстар ТБ', venue:'Острозький замок, День Державного Прапора', date:'23.08.26', desc:'Оператор прямої трансляції. Знімали на Blackmagic URSA. Це фрагмент ефіру.' }] },
