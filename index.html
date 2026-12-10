@@ -129,6 +129,9 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
 }
 .pill:hover{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.pill-solid{background:var(--ivory);color:var(--black);border-color:var(--ivory)}
+.pill-solid:hover{background:rgba(0,0,0,.25);color:var(--ivory);border-color:color-mix(in srgb,var(--ivory) 45%,transparent)}
 .play{width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 
 /* small viewfinder bits */
@@ -700,6 +703,8 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .bar nav a{font-size:13px}
   .hero-title .mark{width:88%}
   .hero-role{font-size:13px}
+  .hero-foot{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-cta{justify-content:flex-start}
 
   .pill{font-size:13px;padding:9px 14px 9px 12px}
   .foot{flex-direction:column;gap:4px}
@@ -746,7 +751,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     <h1 class="hero-title"><span class="mark" aria-hidden="true"></span><span class="sr-only">headache production</span></h1>
     <div class="hero-foot">
       <p class="hero-role"><span>camera operator &amp; editor</span><span>Київ, Україна</span></p>
-      <button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button>
+      <div class="hero-cta"><button class="pill pill-solid" type="button" data-open="reel"><span class="play" aria-hidden="true"></span>showreel 2026</button><button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button></div>
     </div>
     <div class="ticker" role="region" aria-label="З ким працював">
       <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
@@ -927,6 +932,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   ];
   const SETS = {
     tour:  { items: TOUR },
+    reel:  { items: [{ vid:'media/showreel.mp4', img:'media/showreel.jpg', sound:true, city:'Showreel 2026', venue:'headache production', date:'', desc:'Хвилина з моїх зйомок: тур MAX BARSKIH, кліп Andy Maxwell, Фокстрот, Honda, подкаст і VHS. Зйомка й монтаж: я.' }] },
     andy:  { items: [{ yt:'M1y8nE8hEPs', img:'media/andy-poster.jpg', nameOn:'Andy Maxwell', subOn:'без тебе не піду', city:'Andy Maxwell', venue:'music video, гафер', date:'', desc:'' }] },
     tina:  { items: [{ note:true, kicker:'приватний концерт', title:'tina karol', text:'Це був закритий приватний захід, тому відео з нього не публікується. Можу розповісти деталі особисто.', city:'Tina Karol', venue:'live concert, оператор', date:'', desc:'' }] },
     kyivstar: { items: [{ yt:'IsP114x8_EU', img:'media/kyivstar-poster.jpg', lowBtn:true, city:'Київстар ТБ', venue:'Острозький замок, День Державного Прапора', date:'23.08.26', desc:'Оператор прямої трансляції. Знімали на Blackmagic URSA. Це фрагмент ефіру.' }] },
