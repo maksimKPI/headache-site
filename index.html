@@ -718,6 +718,33 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .go > span{padding:12px 18px 12px 15px;font-size:14px}
   .is-note .stage{aspect-ratio:1/1}
 }
+/* ---------- showreel: card above projects ---------- */
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#E5322D;box-shadow:0 0 10px rgba(229,50,45,.8);animation:blink 1.4s steps(1,end) infinite}
+.pill-dur{margin-left:2px;padding-left:10px;border-left:1px solid currentColor;opacity:.55;font-variant-numeric:tabular-nums}
+.reel-sec{background:var(--tee);color:var(--black);padding:clamp(40px,5vw,72px) var(--gutter) 0}
+.reel-sec + .work{padding-top:clamp(40px,5vw,72px)}
+.reel-card{appearance:none;position:relative;display:block;width:100%;max-width:1400px;margin:0 auto;padding:0;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--ivory);
+  aspect-ratio:21/9;border-radius:10px;overflow:hidden;isolation:isolate;background:#000;box-shadow:0 30px 60px -36px rgba(0,0,0,.55);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.reel-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .5s var(--ease);filter:brightness(.92)}
+.reel-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.2) 42%,transparent 65%)}
+.reel-card:hover,.reel-card:focus-visible{transform:translateY(-4px);box-shadow:0 40px 70px -34px rgba(0,0,0,.65)}
+.reel-card:hover video,.reel-card:focus-visible video{transform:scale(1.03);filter:brightness(1)}
+.reel-card .proj-tag{z-index:3;top:16px;left:16px;display:inline-flex;align-items:center;gap:7px}
+.reel-foot{position:absolute;z-index:2;left:clamp(18px,2.4vw,36px);right:clamp(18px,2.4vw,36px);bottom:clamp(18px,2.4vw,34px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.reel-name{display:flex;flex-direction:column;gap:6px;min-width:0}
+.reel-name small{font-size:clamp(12px,1vw,15px);font-weight:500;font-stretch:112%;color:color-mix(in srgb,var(--ivory) 72%,transparent)}
+.reel-name b{font-size:clamp(30px,4.4vw,72px);font-weight:500;font-stretch:125%;line-height:.92;letter-spacing:-.025em}
+.reel-go{flex:none;display:inline-flex;align-items:center;gap:12px;padding:14px 22px 14px 18px;border-radius:999px;background:var(--ivory);color:var(--black);
+  font-size:clamp(14px,1.1vw,16px);font-weight:500;font-stretch:112%;white-space:nowrap;transition:transform .35s var(--ease)}
+.reel-go .play{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}
+.reel-go i{font-style:normal;opacity:.5;padding-left:12px;border-left:1px solid currentColor;font-variant-numeric:tabular-nums}
+.reel-card:hover .reel-go{transform:scale(1.05)}
+.reel-bar{position:absolute;z-index:2;left:0;bottom:0;height:3px;width:0;background:var(--ivory);opacity:.9}
+@media (max-width:760px){
+  .reel-card{aspect-ratio:4/3}
+  .reel-foot{flex-direction:column;align-items:flex-start;gap:14px}
+  .reel-go{padding:11px 18px 11px 15px}
+}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
@@ -751,11 +778,23 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     <h1 class="hero-title"><span class="mark" aria-hidden="true"></span><span class="sr-only">headache production</span></h1>
     <div class="hero-foot">
       <p class="hero-role"><span>camera operator &amp; editor</span><span>Київ, Україна</span></p>
-      <div class="hero-cta"><button class="pill pill-solid" type="button" data-open="reel"><span class="play" aria-hidden="true"></span>showreel 2026</button><button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button></div>
+      <div class="hero-cta"><button class="pill pill-solid" type="button" data-open="reel"><span class="rec-dot" aria-hidden="true"></span>showreel 2026<span class="pill-dur">1:01</span></button><button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button></div>
     </div>
     <div class="ticker" role="region" aria-label="З ким працював">
       <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
     </div>
+  </section>
+
+  <section class="reel-sec" id="reel" data-tone="white">
+    <button class="reel-card" type="button" data-open="reel" aria-label="Дивитися шоурил 2026 зі звуком">
+      <video src="media/showreel-preview.mp4?v=1" poster="media/showreel.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <span class="proj-tag"><span class="rec-dot" aria-hidden="true"></span>нове</span>
+      <span class="reel-foot">
+        <span class="reel-name"><small>концерти, кліпи, реклама, VHS</small><b>showreel 2026</b></span>
+        <span class="reel-go"><span class="play" aria-hidden="true"></span>дивитися зі звуком<i>1:01</i></span>
+      </span>
+      <span class="reel-bar" aria-hidden="true"></span>
+    </button>
   </section>
 
   <section class="work" id="work" data-tone="white">
@@ -999,6 +1038,14 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     heroVisible = e.isIntersecting;
     if (heroVisible){ heroGrain.start(); if (!reduce) video.play().catch(() => {}); } else { heroGrain.stop(); video.pause(); }
   }).observe(hero);
+
+  /* ---------- showreel card: muted preview plays only while on screen ---------- */
+  const reelCard = document.querySelector('.reel-card');
+  if (reelCard){
+    const rv = reelCard.querySelector('video'), rbar = reelCard.querySelector('.reel-bar');
+    rv.addEventListener('timeupdate', () => { rbar.style.width = rv.duration ? `${(rv.currentTime / rv.duration) * 100}%` : '0'; });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting){ if (!reduce) rv.play().catch(() => {}); } else rv.pause(); }, { threshold: 0.2 }).observe(reelCard);
+  }
 
   /* ---------- top bar ---------- */
   const bar = document.querySelector('.bar');
