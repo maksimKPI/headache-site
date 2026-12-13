@@ -641,7 +641,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .proj-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px;max-width:var(--gw);margin:0 auto}
   .proj{position:relative}
   .proj-img{aspect-ratio:16/9;border-radius:8px}
-  .t1{grid-column:span 6}.t1 .proj-img{aspect-ratio:16/10}
+  .t1{grid-column:span 4}.t1 .proj-img{aspect-ratio:16/10}
   .t2{grid-column:span 3}.t2 .proj-img{aspect-ratio:4/3}
   .t3{grid-column:span 3}.t3 .proj-img{aspect-ratio:16/9}
   .t3::after{height:46px}
@@ -660,7 +660,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .proj-name,.proj-meta{position:absolute;z-index:3;left:14px;right:14px;color:var(--ivory);pointer-events:none;transition:transform .5s var(--ease)}
   .proj-name{bottom:23px;margin:0;line-height:1;font-size:clamp(15px,1.15vw,19px);text-shadow:0 1px 10px rgba(0,0,0,.5)}
   .proj-meta{bottom:7px;margin:0;font-size:12.5px;color:rgba(236,230,215,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .t1 .proj-name{bottom:36px;left:22px;font-size:clamp(26px,2.4vw,38px)}
+  .t1 .proj-name{bottom:36px;left:22px;font-size:clamp(22px,1.9vw,32px)}
   .t1 .proj-meta{bottom:11px;left:22px;font-size:15px}
   .proj:hover .proj-name,.proj:hover .proj-meta,.proj:focus-visible .proj-name,.proj:focus-visible .proj-meta{transform:translateY(-5px)}
   .proj:has(.ph-name) .proj-name,.proj:has(.ph-word) .proj-name{display:none}
@@ -669,7 +669,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .pp-word{font-size:clamp(26px,2.8vw,44px)}
 }
 @media (max-width:1180px){.services{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.proj-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.t1{grid-column:span 6}.t1 .proj-img{aspect-ratio:4/3}.t1 .proj-name{font-size:clamp(22px,3vw,30px)}.t2{grid-column:span 6}.t2 .proj-img{aspect-ratio:16/9}.t3{grid-column:span 3}.t3 .proj-img{aspect-ratio:4/3}.t3 .proj-name{font-size:15px}.t3 .proj-meta{font-size:12.5px}}
+@media (max-width:980px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.proj-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.t1{grid-column:span 6}.t1:first-child{grid-column:1/-1}.t1:first-child .proj-img{aspect-ratio:16/8}.t1 .proj-img{aspect-ratio:4/3}.t1 .proj-name{font-size:clamp(22px,3vw,30px)}.t2{grid-column:span 6}.t2 .proj-img{aspect-ratio:16/9}.t3{grid-column:span 3}.t3 .proj-img{aspect-ratio:4/3}.t3 .proj-name{font-size:15px}.t3 .proj-meta{font-size:12.5px}}
 @media (max-width:760px){
   :root{--bar-h:56px}
   .bar nav{gap:12px}
@@ -684,6 +684,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
   .tt-grid{grid-template-columns:1fr;max-width:540px}
   .proj-grid{gap:18px 14px}
   .t1{grid-column:1/-1}.t1 .proj-img{aspect-ratio:16/10}
+  .t1:first-child .proj-img{aspect-ratio:16/10}
   .t2{grid-column:span 6}.t2 .proj-img{aspect-ratio:4/3}
   .t3{grid-column:span 6}.t3 .proj-img{aspect-ratio:16/9}
   .hl-cap{font-size:8px;letter-spacing:.18em}
@@ -788,7 +789,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <div class="hero-cta"><button class="pill" type="button" data-open="tour"><span class="play" aria-hidden="true"></span>watch the tour</button></div>
     </div>
     <div class="ticker" role="region" aria-label="З ким працював">
-      <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
+      <div class="ticker-track"><div class="tk-set"><span><img src="media/tk-andy.png" alt="Andy Maxwell" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="Max Barskih" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="Tina Karol" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="Pepsi" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="Київстар ТБ" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="S.V.E.T. Festival" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="ZYN" style="--k:1.0" draggable="false"></span><span><img src="media/tk-udc.png" alt="Ukrainian Drift Championship" style="--k:0.78" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="Фокстрот" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="UKRFEST" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="SEE ENSO" style="--k:0.85" draggable="false"></span></div><div class="tk-set" aria-hidden="true"><span><img src="media/tk-andy.png" alt="" style="--k:1.4" draggable="false"></span><span><img src="media/tk-max.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-tina.png" alt="" style="--k:1.8" draggable="false"></span><span><img src="media/tk-pepsi.png" alt="" style="--k:0.95" draggable="false"></span><span><img src="media/tk-kyivstar.png" alt="" style="--k:1;--y:-.16" draggable="false"></span><span><img src="media/tk-svet.png" alt="" style="--k:1.5" draggable="false"></span><span><img src="media/tk-zyn.png" alt="" style="--k:1.0" draggable="false"></span><span><img src="media/tk-udc.png" alt="" style="--k:0.78" draggable="false"></span><span><img src="media/tk-foxtrot.png" alt="" style="--k:1.15" draggable="false"></span><span><img src="media/tk-ukrfest.png" alt="" style="--k:0.9" draggable="false"></span><span><img src="media/tk-seeenso.png" alt="" style="--k:0.85" draggable="false"></span></div></div>
     </div>
   </section>
 
@@ -817,13 +818,18 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
       <div>
         <h2>projects</h2>
       </div>
-      <p>Концерти, тур, телеефір, DJ-сети, реклама, кліпи, подкасти й рілси. Натисніть на проєкт, щоб подивитися.</p>
+      <p>Концерти, тур, телеефір, дрифт, DJ-сети, реклама, кліпи, подкасти й рілси. Натисніть на проєкт, щоб подивитися.</p>
     </div>
     <div class="proj-grid">
       <button class="proj t1" type="button" data-open="tour">
         <span class="proj-img"><img src="media/proj-max.jpg" alt="" loading="lazy"><span class="proj-tag">7 відео</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
         <span class="proj-name">Max Barskih</span>
         <span class="proj-meta">Тур «Сьогодні має сенс», оператор</span>
+      </button>
+      <button class="proj t1" type="button" data-open="udc">
+        <span class="proj-img"><img src="media/proj-udc.jpg" alt="" loading="lazy"><span class="proj-tag">дрифт</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
+        <span class="proj-name">UDC Winter Training</span>
+        <span class="proj-meta">Ukrainian Drift Championship, зйомка й монтаж</span>
       </button>
       <button class="proj t1" type="button" data-open="kyivstar">
         <span class="proj-img"><img src="media/proj-kyivstar.jpg" alt="" loading="lazy"><span class="proj-tag">ефір</span><span class="proj-go" aria-hidden="true"><svg class="go-ring" viewBox="0 0 100 100"><text><textPath href="#ring-path" textLength="243" lengthAdjust="spacing">ДИВИТИСЯ • ДИВИТИСЯ • </textPath></text></svg><span class="go-core"><span class="play"></span></span></span></span>
@@ -993,6 +999,7 @@ body:not(.ready) .bar{opacity:0;pointer-events:none}
     reel:  { items: [{ vid:'media/showreel.mp4?v=6', img:'media/showreel.jpg', sound:true, city:'Showreel 2026', venue:'headache production', date:'', desc:'Хвилина з моїх зйомок: тур MAX BARSKIH, кліп Andy Maxwell, Фокстрот, Honda, подкаст і VHS.' }] },
     andy:  { items: [{ yt:'M1y8nE8hEPs', img:'media/andy-poster.jpg', nameOn:'Andy Maxwell', subOn:'без тебе не піду', city:'Andy Maxwell', venue:'music video, гафер', date:'', desc:'' }] },
     tina:  { items: [{ note:true, kicker:'приватний концерт', title:'tina karol', text:'Це був закритий приватний захід, тому відео з нього не публікується. Можу розповісти деталі особисто.', city:'Tina Karol', venue:'live concert, оператор', date:'', desc:'' }] },
+    udc:   { items: [{ vid:'media/udc-winter.mp4', img:'media/udc-poster.jpg', sound:true, city:'UDC Winter Training Sessions', venue:'Chayka Drift Spot, група B', date:'13.12.26', desc:'Зимове тренування Ukrainian Drift Championship у форматі «кожен з кожним». Зняв і змонтував сам: паддок, підготовка машин, парні заїзди на снігу. Анімацію логотипа й текст теж зробив сам.' }] },
     kyivstar: { items: [{ yt:'IsP114x8_EU', img:'media/kyivstar-poster.jpg', lowBtn:true, city:'Київстар ТБ', venue:'Острозький замок, День Державного Прапора', date:'23.08.26', desc:'Оператор прямої трансляції. Знімали на Blackmagic URSA. Це фрагмент ефіру.' }] },
     svet:  { items: [{ ig:'DaQF0KYoOxh', url:'https://www.instagram.com/reel/DaQF0KYoOxh/', img:'media/svet-poster.jpg', poster:'p-svet', word:'S.V.E.T.', sub:'festival', city:'S.V.E.T. Festival', venue:'Арт-завод «Платформа», Київ', date:'', desc:'Оператор на DJ-сеті з прямою трансляцією: знімали на грін-скрині, і картинка одразу оброблялася моушн-дизайном на екранах. На сеті грали @kostyn_beatinside, @cherryua.me та інші.' }] },
     zyn:   { items: [{ ig:'DY2OAFwttjy', url:'https://www.instagram.com/reel/DY2OAFwttjy/', img:'media/zyn-poster.jpg', poster:'p-zyn', word:'ZYN', sub:'shot on vhs', city:'ZYN', venue:'Покоління фест, Дніпро', date:'', desc:'Відео у VHS-стилі на концерті MAX BARSKIH. Оператор.' }] },
